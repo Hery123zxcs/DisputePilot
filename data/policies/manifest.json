@@ -1,0 +1,13 @@
+{
+  "collection": "official-import-6cc2233d4bcbf303",
+  "documents": [
+    {
+      "file": "imports/6cc2233d4bcbf30384055bd222628efed7e02424892235dcb1a3d5cf3385d56e.txt",
+      "sha256": "6cc2233d4bcbf30384055bd222628efed7e02424892235dcb1a3d5cf3385d56e"
+    }
+  ],
+  "limited_excerpts": false,
+  "coverage": "S1 complete physical-products subsection only; Stripe not included",
+  "embedding_model": "all-MiniLM-L6-v2",
+  "chromadb_version": "0.5.23"
+}

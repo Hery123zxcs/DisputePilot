@@ -1,0 +1,624 @@
+# Responding to chargebacks and inquiries
+
+When a customer disputes a charge with their bank, you have the opportunity to present evidence supporting the validity of the transaction. A well-prepared response can help you recover the disputed funds. The evidence you submit varies depending on the type of dispute.
+
+<aside class="note note-caution"><h4>Caution</h4><p>Shopify isn&#39;t liable for chargebacks that occur when using the Shopify platform. Shopify isn&#39;t involved in the decision making of chargeback outcomes.</p>
+</aside>
+
+Not every dispute has a response option. If your store is enrolled in a network dispute resolution program, then disputes are
+resolved automatically with funds reimbursed to customers before they become formal chargebacks, and there's no evidence-submission window. Learn how
+[network dispute resolution programs](https://help.shopify.com/en/manual/payments/chargebacks/network-dispute-resolution-programs.md) handle disputes.
+
+## Chargebacks vs. inquiries {#chargebacks-vs-inquiries}
+
+When a customer contacts their bank about a charge, the bank can initiate either a chargeback or an inquiry.
+
+<table>
+  <caption>Comparison of chargebacks and inquiries</caption>
+  <thead>
+    <tr>
+      <th scope="col"></th>
+      <th scope="col">Chargeback</th>
+      <th scope="col">Inquiry</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td scope="row"><b>What happens to your money:</b></td>
+      <td>The disputed amount and chargeback fee are withdrawn immediately.</td>
+      <td>No money is taken during the investigation.</td>
+    </tr>
+    <tr>
+      <td scope="row"><b>If resolved in your favor:</b></td>
+      <td>The disputed amount and chargeback fee are returned.</td>
+      <td>No action is required.</td>
+    </tr>
+    <tr>
+      <td scope="row"><b>If resolved in customer's favor:</b></td>
+      <td>You lose the disputed amount and chargeback fee.</td>
+      <td>The inquiry might escalate to a full chargeback.</td>
+    </tr>
+  </tbody>
+</table>
+
+When an inquiry or a chargeback is opened, the bank asks you for evidence, you submit your response, and the credit card company makes the final decision.
+
+Shopify doesn't decide chargeback outcomes. The customer's bank and credit card company make a decision based on the evidence that you submit.
+
+<aside class="note"><h4>Note</h4><p>Disputes from third-party payment providers, such as PayPal Express Checkout, might follow different processes and timelines. Check the payment provider&#39;s documentation for guidance on responding to their disputes.</p>
+</aside>
+
+## The chargeback process {#chargeback-process}
+
+Review the following process to help you prepare to manage chargebacks:
+
+1. Customer disputes the charge: They contact their bank claiming an issue with the transaction.
+2. Bank initiates chargeback: The disputed amount and a chargeback fee are withdrawn from your account.
+3. You're notified: Shopify alerts you to the chargeback with a deadline to respond. If the issuer claim is available, then you can review it to understand why the dispute was opened.
+4. Gather and submit evidence: You have limited time, usually 7–21 days, to build your response. Some chargebacks are accepted automatically when the dispute details indicate a very low chance of winning and when you don't respond by the deadline. Learn more about [contesting a chargeback that can be accepted automatically](https://help.shopify.com/en/manual/payments/chargebacks/chargebacks-in-admin.md#add-submit-chargeback-evidence).
+5. Credit card company reviews: This can take up to 75 days after you submit.
+6. Decision is made:
+   * You win: Disputed amount and chargeback fee are returned.
+   * Partial win: Some of the disputed amount returned.
+   * Customer wins: You keep nothing. If the issuer response is available, then you can review it to understand why the bank ruled against you.
+
+<aside class="note"><h4>Note</h4><p>If you use Shopify Payments, then for card payment chargebacks and inquiries, a defense of your case is written for you by Shopify using AI. The defense combines the evidence that you submit with the <a href="https://help.shopify.com/en/manual/payments/chargebacks/chargeback-process.md#automatic-evidence">evidence that&#39;s included automatically</a>, and addresses the card-issuing bank&#39;s and card network&#39;s requirements for the dispute. The defense is added to your response by default. To exclude it, deselect <strong>Include Shopify-generated insights to strengthen case (recommended)</strong> in the evidence submission form.</p>
+</aside>
+
+Learn more about [issuer claims and issuer responses](https://help.shopify.com/en/manual/payments/chargebacks/chargebacks-in-admin.md#issuer-claims-responses).
+
+To control who's emailed about chargebacks and inquiries, review the [**Order dispute updates** staff notification](https://help.shopify.com/en/manual/fulfillment/setup/notifications/staff-notifications.md#order-dispute-updates).
+
+## Considerations when managing a chargeback {#chargeback-considerations}
+
+Understanding key aspects of the chargeback process can help you manage disputes effectively and maintain your account in good standing. Review the following considerations:
+
+* Final decisions: After the bank or credit card company rules on a chargeback, there's no appeal process and the decision is final. Shopify doesn't make these decisions and can't overturn them.
+* Currency exchange: When a customer's payment method is in a different country than your store, the chargeback amount is subject to exchange rates. You might receive small adjustments to cover rate fluctuations. These are separate from the chargeback fee.
+* Chargeback rates: Keep your chargeback rate low. A high chargeback rate can affect your Shopify Payments store status and eligibility for features, such as the Shop app. You can [monitor your chargeback rate](https://help.shopify.com/en/manual/payments/chargebacks/chargeback-monitoring.md) in your Shopify admin.
+
+## The inquiry process {#inquiry-process}
+
+Inquiries work similarly to chargebacks, but your money isn't taken during the investigation. The following process explains how an inquiry is managed:
+
+1. Your customer disputes the charge: The customer contacts their bank with a question or concern.
+2. Your customer's bank sends an inquiry: No funds are withdrawn from your account.
+3. You're notified of the inquiry: Shopify alerts you with a deadline to respond.
+4. You collect and submit evidence: This process is the same as when a chargeback is opened.
+5. The credit card company reviews the inquiry: This usually takes 65-75 days, but might take longer.
+6. The customer's bank makes a decision:
+   * Closed in your favor: No money is taken and the inquiry is closed.
+   * Closed in customer's favor: The inquiry might escalate to a full chargeback and the disputed amount and chargeback fee are debited from you.
+
+## Responding by dispute type {#responding-by-dispute-type}
+
+Chargebacks fall into one of seven categories. The evidence you submit varies between the different types of dispute. If you use Shopify Payments, then some order information is [included in your response automatically](https://help.shopify.com/en/manual/payments/chargebacks/chargeback-process.md#automatic-evidence), so you can focus on the evidence that only you have.
+
+Strong evidence improves your chances of success, but it doesn't guarantee that you win a chargeback. Banks have the discretion to rule in the customer's favor, even when you provide delivery confirmation or other compelling proof.
+
+<aside class="note note-information"><h4>Tip</h4><p>Customers might mistake authorization holds for duplicate charges. If this is the case, then explain that authorizations are temporary and don&#39;t result in actual charges.</p>
+</aside>
+
+### Credit not processed {#credit-not-processed}
+
+A **credit not processed** dispute occurs when the customer expects a refund or credit that wasn't issued or hasn't appeared on their statement.
+
+Review the following common scenarios for **credit not processed** disputes:
+
+* You agreed to a refund, but it wasn't processed.
+* A return was received, but the credit wasn't issued.
+* The refund was issued, but hasn't appeared yet due to a processing delay.
+
+The following types of evidence demonstrate that the credit was issued or wasn't required:
+
+* Refund transaction record: If you issued the refund, then provide the transaction log with timestamps, amount, and confirmation number.
+* Bank or processor statement: Demonstrate when the refund was processed and that it matches the disputed charge.
+* Your refund policy: Include the terms the customer agreed to at checkout, highlighting relevant conditions.
+* Customer communications: Any emails or messages where you explained the refund status or policy.
+* Return tracking: If the dispute involves a return, then provide evidence of whether you received the returned item.
+
+If you owe your customer a refund, then you can [issue a refund from your Shopify admin](https://help.shopify.com/en/manual/fulfillment/managing-orders/refunding-orders.md). You might lose the chargeback, but issuing the refund demonstrates good customer service and can prevent future disputes.
+
+### Duplicate charge {#duplicate-charge}
+
+A **duplicate charge** dispute occurs when the customer claims they were charged multiple times for the same purchase, or that they already paid using a different method.
+
+Review the following common scenarios for **duplicate charges**:
+
+* A technical glitch caused duplicate processing.
+* The customer receives a pending authorization and a final charge that aren't actually duplicates.
+* The customer paid with another method and was also charged to their card.
+
+The following types of evidence demonstrate that only one charge was processed:
+
+* Transaction logs: Demonstrate that only one charge was processed, or that multiple charges were processed for separate orders.
+* Order details comparison: If the charges are similar, then highlight differences such as order numbers, timestamps, and items. You can [view the transaction timestamps on the order's timeline](https://help.shopify.com/en/manual/fulfillment/managing-orders/managing-order-details.md#view-an-orders-timeline).
+* Pre-authorization explanation: If one charge was actually a temporary hold that cleared, then explain this with timestamps.
+* Receipts for each transaction: Demonstrate that each charge corresponds to a different purchase.
+* Refund confirmation: If a duplicate charge did occur and you already refunded it, then provide proof.
+
+### Fraudulent transaction {#fraudulent-transaction}
+
+A **fraudulent transaction** dispute occurs when the customer claims they didn't authorize or participate in the transaction.
+
+Review the following common scenarios for **fraudulent transaction** disputes:
+
+* A stolen card was used for an online purchase.
+* The customer doesn't recognize the charge on their statement.
+* A family member made the purchase without the cardholder's knowledge.
+
+The following types of evidence demonstrate that the cardholder authorized the transaction:
+
+* AVS and CVV verification: Demonstrate that the billing address and security code matched the card on file.
+* Device and IP data: Demonstrate that the transaction came from a device or location consistent with the customer's previous orders.
+* 3D Secure authentication: If the customer completed additional verification such as a one-time code, then provide this record.
+* Order history: Provide records of previous successful orders from the same customer, email, or shipping address.
+* Delivery confirmation: Proof that the order was shipped to and received at the customer's verified address.
+* Customer communications: Any messages from the customer acknowledging the order, such as confirmation emails opened or support inquiries about the order.
+
+Fraud disputes can be resolved when you can demonstrate the legitimate cardholder placed the order. The strongest evidence includes matching addresses, consistent device or location data, and delivery confirmation to the billing address.
+
+<aside class="note note-information"><h4>Tip</h4><p>Some Shop Pay orders are automatically covered by <a href="https://help.shopify.com/en/manual/payments/shop-pay/shopify-protect.md">Shopify Protect</a>, which reimburses you for eligible fraud-related chargebacks. Check your order details to confirm if an order is protected.</p>
+</aside>
+
+### Product not received {#product-not-received}
+
+A **product not received** dispute occurs when the customer claims they never received what they paid for.
+
+Review the following common scenarios for **product not received** disputes:
+
+* The tracking information confirms delivery, but the customer says they didn't get it.
+* The shipment is delayed or lost in transit.
+* A digital product wasn't accessible.
+* A service wasn't rendered.
+
+The evidence you need to submit varies depending on what type of product or service you provide.
+
+<table>
+  <caption>Evidence requirements for product not received disputes by product type</caption>
+  <thead>
+    <tr>
+      <th scope="col">Product type</th>
+      <th scope="col">Evidence to submit</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td scope="row"><b>Physical products</b></td>
+      <td>
+        <ul>
+          <li>Tracking information: Carrier name, tracking number, and delivery status.</li>
+          <li>Delivery confirmation: Proof of delivery, ideally with signature or photo.</li>
+          <li>Shipping address verification: Demonstrate that the item was sent to the address provided at checkout.</li>
+          <li>Carrier communication: Any delivery notifications sent to the customer.</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <td scope="row"><b>Digital products</b></td>
+      <td>
+        <ul>
+          <li>Access logs: Records showing the customer logged in, downloaded, or used the product.</li>
+          <li>Delivery confirmation: Email with download link, license key, or access credentials.</li>
+          <li>Usage timestamps: When and how the customer accessed the digital product.</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <td scope="row"><b>Services</b></td>
+      <td>
+        <ul>
+          <li>Appointment or booking records: Confirmation of scheduled service.</li>
+          <li>Service completion proof: Work logs, check-in records, or signed completion forms.</li>
+          <li>Customer acknowledgment: Any communication where the customer confirmed the service was performed.</li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<aside class="note note-information"><h4>Tip</h4><p>For high-value orders, you can require signature confirmation at delivery. This significantly strengthens your position in <strong>product not received</strong> disputes.</p>
+</aside>
+
+### Product unacceptable {#product-unacceptable}
+
+A **product unacceptable** dispute occurs when the customer claims the product or service is defective, damaged, or significantly different from the information on your store.
+
+Review the following common scenarios for **product unacceptable** disputes:
+
+* The item arrives damaged or broken.
+* The product doesn't match the listing description.
+* Service quality doesn't meet expectations.
+* The customer claims the product is counterfeit.
+
+The following types of evidence demonstrate that the product met the described specifications:
+
+* Product listing at time of purchase: Screenshots or archived versions showing exactly what you advertised.
+* Order and fulfillment records: Records of what the customer ordered, what you shipped, and when you shipped the order.
+* Pre-shipment photos: Images of the item before shipping, including packaging and any serial numbers.
+* Quality control records: Inspection logs or testing results, if applicable.
+* Customer communications: Any messages where the customer described the issue, and your responses offering resolution.
+* Return policy and process: Your terms for returns and exchanges, showing the customer agreed to them.
+* Support ticket history: Record of any troubleshooting or resolution attempts.
+
+Customers are expected to contact you before filing a dispute. If they went straight to their bank without giving you a chance to resolve the issue, then include evidence that they never reached out, and emphasize that you have a clear resolution process to manage this type of dispute.
+
+### Subscription canceled {#subscription-canceled}
+
+A **subscription canceled** dispute occurs when the customer claims they were charged after canceling a subscription or recurring payment.
+
+Review the following common scenarios for **subscription canceled** disputes:
+
+* The customer thought they canceled, but didn't complete the process.
+* The charge processed before the cancelation took effect.
+* The customer forgot about a free trial that converted to paid.
+* The cancelation request wasn't received or processed correctly.
+
+The following types of evidence demonstrate that the subscription was active when charged:
+
+* Subscription agreement: Terms the customer accepted, including billing cycle and auto-renewal.
+* Cancelation policy: Your terms for how and when customers must cancel to avoid charges.
+* Cancelation records: If no cancelation request exists in your system, then provide evidence of this.
+* Usage logs: Evidence that the customer continued using the service after the disputed charge date.
+* Billing notifications: Renewal reminders or payment receipts sent before the charge.
+* Customer communications: Any messages about the subscription, especially if they asked about cancelation but didn't follow through.
+
+If the customer canceled their subscription or recurring payment, then review your records. If they follow your cancelation process and are still charged, then consider issuing a refund.
+
+### General {#general}
+
+A **general** dispute occurs when the customer disputes the transaction amount, claims a processing error, or raises an issue that doesn't fit other categories.
+
+Review the following common scenarios for **general** disputes:
+
+* The charged amount differs from what the customer expects.
+* Currency conversion results in an unexpected total.
+* Additional fees such as tax, shipping, or tips that the customer doesn't anticipate.
+* The transaction is processed as the wrong type, such as debit instead of credit.
+
+The following types of evidence demonstrate that the charged amount was correct:
+
+* Itemized receipt: Clear breakdown of base price, taxes, fees, tips, and any other charges.
+* Checkout confirmation: Screenshot or record of the final amount displayed before payment.
+* Pricing policy: Your terms for taxes, fees, currency conversion, or gratuities.
+* Exchange rate documentation: For international transactions, provide the rate used at time of processing.
+* Customer communications: Any pre-purchase messages confirming the price or explaining additional charges.
+* System logs: Transaction records showing the amount authorized and charged.
+
+## Understanding your chargeback rate {#understanding-chargeback-rate}
+
+Your chargeback rate is a key metric that card networks and payment processors use to evaluate your account. It's calculated by dividing the number of chargebacks you receive in a given month by the total number of [chargeback-eligible transactions](https://help.shopify.com/en/manual/payments/chargebacks/chargeback-monitoring.md) you process during that same month.
+
+### Types of chargeback rates
+
+You can view the following chargeback rate metrics in the **Analytics** section of your Shopify admin:
+
+* **Standard chargeback rate**: The percentage of transactions that result in a chargeback, excluding chargebacks automatically resolved through a network dispute resolution program such as Visa Rapid Dispute Resolution (RDR).
+* **NDRP-inclusive chargeback rate**: This rate includes standard disputes and disputes that were resolved automatically through a network dispute resolution program, such as RDR. This displayed rate determines Shopify Payments account monitoring, including account warning banners, reserve thresholds, account standing, and eligibility for features such as the Shop app. This metric also helps you understand your total chargeback exposure.
+
+<aside class="note"><h4>Note</h4><p>Winning a dispute doesn&#39;t remove it from your chargeback rate. Your chargeback rate is based on the number of disputes filed, not the outcomes.</p>
+</aside>
+
+### View your chargeback rate
+
+You can view your chargeback rate from your Shopify Payments settings or from the chargeback rate report. Learn more about [chargeback monitoring](https://help.shopify.com/en/manual/payments/chargebacks/chargeback-monitoring.md).
+
+### Keep your chargeback rate low
+
+A high chargeback rate, including disputes resolved through a network dispute resolution program, can affect your Shopify Payments account status and eligibility for features. Card networks such as Visa and Mastercard have [monitoring programs](https://help.shopify.com/en/manual/payments/chargebacks/monitoring-programs.md) that track chargeback rates. If your rate exceeds their thresholds, then you might be placed in a monitoring program, which can result in fines or restrictions on your ability to process payments.
+
+To maintain a low chargeback rate, focus on the following practices:
+
+* Provide clear and accurate product descriptions.
+* Communicate proactively with customers about shipping and fulfillment.
+* Respond promptly to customer inquiries and complaints.
+* Display your refund and return policies clearly.
+
+To review your current rate and identify dispute patterns, refer to [chargeback monitoring](https://help.shopify.com/en/manual/payments/chargebacks/chargeback-monitoring.md). Learn more about [preventing chargebacks and inquiries](https://help.shopify.com/en/manual/payments/chargebacks/preventing-chargebacks.md).
+
+If your store has many small fraudulent orders or a sudden rise in declined transactions, then you might be experiencing card testing. Learn more about [responding to card testing and reducing chargeback risk](https://help.shopify.com/en/manual/payments/fraud-prevention/preventing-fraud.md#card-testing-repeat-fraud).
+
+## Provide the best evidence against a chargeback or inquiry {#providing-strong-evidence}
+
+You have access to transaction records that the bank doesn't have. Your evidence includes order confirmations, delivery tracking, customer emails, and policy agreements.
+
+Banks review a high volume of disputes, often hundreds per day. The reviewing agent might spend only a few minutes on your case. Prioritize your most compelling evidence by placing it first in your response so the strongest proof is seen immediately.
+
+Structure your evidence submission in this order:
+
+1. **Direct proof**: Delivery confirmation with signature, carrier tracking screenshots showing delivered status and matching address, refund transaction record, or usage logs.
+2. **Customer acknowledgment**: Screenshots of emails or messages where the customer confirmed receipt, thanked you, discussed the product, or acknowledged the transaction.
+3. **Policy documentation**: Terms of service or refund policy the customer agreed to at checkout that support your position.
+4. **Supporting context**: Order history, address and payment verification results, or additional communication timeline.
+
+<aside class="note"><h4>Note</h4><p>When possible, use screenshots of tracking pages and customer communications rather than external links. Banks can review screenshots without needing to access external systems, which makes your evidence faster to evaluate.</p>
+</aside>
+
+Label every piece of evidence clearly. Instead of "attached screenshot," write a clear description, such as "Order confirmation email sent to customer on March 15, 2024, showing itemized total of $127.50."
+
+If a customer's bank disputes the same transaction again after you win a chargeback, then you can [troubleshoot a chargeback disputed again after you win](https://help.shopify.com/en/manual/payments/chargebacks/resolve-chargeback.md#pre-arbitration-chargeback).
+
+### Evidence included automatically {#automatic-evidence}
+
+If you use Shopify Payments, then order information from your Shopify admin is added to your chargeback response automatically. Your response submits to the credit card company on the due date, even if you don't add any evidence yourself. If you don't respond before the due date, some chargebacks are accepted automatically. Learn more about [chargebacks that are accepted automatically](https://help.shopify.com/en/manual/payments/chargebacks/chargebacks-in-admin.md#add-submit-chargeback-evidence).
+
+When the information is available for the order, your response includes the following evidence:
+
+* Product details: The title, variant, and quantity of each product that was ordered.
+* Customer details: The customer's name and email address.
+* Billing and shipping addresses: The billing and shipping addresses that are saved on the order.
+* IP address: The IP address that was used to place the order.
+* Fulfillment details: The shipping date, shipping carrier, and tracking number for each fulfillment.
+* Shipping tracking details: A PDF with the order's shipping and tracking information, for orders that have a tracking number. For some carriers, the PDF can also include the carrier's delivery photo.
+* Refund records: Any refunds that you issued for the order, including the acquirer reference number (ARN) that the customer's bank can use to trace each refund.
+* Customer order history: Previous orders from the same customer that weren't disputed. For Visa fraud disputes, orders that meet Visa's Compelling Evidence 3.0 requirements are labeled so that the bank can identify them.
+* Previous disputes: Earlier disputes that the same customer opened with your store.
+* Card verification results: The card security code (CVV) and address verification (AVS) results, and the authorization code for the payment.
+* 3D Secure authentication: For **fraudulent transaction** disputes, the authentication details, when the customer completed 3D Secure and the result supports your case.
+* In-person payment details: The chip (EMV) data and a payment receipt, for payments made in person.
+* Subscription records: For **subscription canceled** disputes, the customer's subscription sign-up, terms, billing history, and cancellation status.
+* Payment authorization records: For **fraudulent transaction** disputes on orders that an AI shopping assistant placed for a customer, the spending limit and payment approval that were recorded at checkout.
+
+Your response might also include AI-generated insights that summarize your evidence to support your case. You can opt out of including these insights from the evidence submission form. Depending on the dispute type and payment method, other information might also be included, such as the relevant policy from your [store policies](https://help.shopify.com/en/manual/checkout-settings/refund-privacy-tos.md). For example, your shipping policy can be included for **product not received** disputes, your return policy for **credit not processed** and **product unacceptable** disputes, and your subscription policy for **subscription canceled** disputes.
+
+The evidence that's included automatically comes only from your Shopify admin. To build a stronger response, add the evidence that only you have, such as:
+
+* Emails, chat logs, and other communication with the customer
+* Policies that apply to the dispute, such as your return, shipping, or subscription policy or your terms of service, and where the customer agreed to them
+* A delivery photo or signature from the carrier, if it's not already in the shipping tracking PDF
+* Access or usage logs for digital products and services
+* Your product listings from the time of purchase
+
+Proof of delivery is strong evidence, so add it when you have it.
+
+### Document your orders and transactions {#document-orders-transactions}
+
+Effective chargeback preparation requires proactive documentation of your transactions. Use the following methods to document your orders and transactions:
+
+* Use tracking with delivery confirmation for all physical shipments.
+* Display policies clearly at checkout and in confirmation emails.
+* Keep communication records, including emails, chat logs, and support tickets.
+* Log digital access, including downloads, logins, and usage timestamps.
+* Save product listings by archiving your descriptions and images.
+
+### Evidence of customer contact {#evidence-customer-contact}
+
+Credit card networks expect customers to attempt resolution with the merchant before filing a dispute. If a customer speaks to their bank without contacting you, then include the following evidence:
+
+* Evidence that no support request was received.
+* Your accessible contact information and resolution process.
+* A note that you would have resolved the issue if given the opportunity.
+
+## Chargeback fees by country when using Shopify Payments {#chargeback-fee}
+
+When a chargeback is filed, your bank charges a processing fee. If you win the chargeback, then the fee is returned to you.
+
+<div>
+<table>
+  <caption>Shopify Payments countries and regions with their associated chargeback fees</caption>
+  <thead>
+    <tr>
+      <th scope="col">Country or region</th>
+      <th scope="col">Chargeback fee</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td scope="row">Australia</td>
+      <td>$25 AUD</td>
+    </tr>
+    <tr>
+      <td scope="row">Austria</td>
+      <td>€15 EUR</td>
+    </tr>
+    <tr>
+      <td scope="row">Belgium</td>
+      <td>€15 EUR</td>
+    </tr>
+    <tr>
+      <td scope="row">Bulgaria</td>
+      <td>€15 EUR</td>
+    </tr>
+    <tr>
+      <td scope="row">Canada</td>
+      <td>$15 CAD or $15 USD</td>
+    </tr>
+    <tr>
+      <td scope="row">Croatia</td>
+      <td>€15 EUR</td>
+    </tr>
+    <tr>
+      <td scope="row">Cyprus</td>
+      <td>€15 EUR</td>
+    </tr>
+    <tr>
+      <td scope="row">Czechia</td>
+      <td>€15 EUR or 400 CZK</td>
+    </tr>
+    <tr>
+      <td scope="row">Denmark</td>
+      <td>€15 EUR or 115 DKK</td>
+    </tr>
+    <tr>
+      <td scope="row">Estonia</td>
+      <td>€15 EUR</td>
+    </tr>
+    <tr>
+      <td scope="row">Finland</td>
+      <td>€15 EUR</td>
+    </tr>
+    <tr>
+      <td scope="row">France</td>
+      <td>€15 EUR</td>
+    </tr>
+    <tr>
+      <td scope="row">Germany</td>
+      <td>€15 EUR</td>
+    </tr>
+    <tr>
+      <td scope="row">Gibraltar</td>
+      <td>£15 GBP</td>
+    </tr>
+    <tr>
+      <td scope="row">Greece</td>
+      <td>€15 EUR</td>
+    </tr>
+    <tr>
+      <td scope="row">Hong Kong SAR</td>
+      <td>$85 HKD</td>
+    </tr>
+    <tr>
+      <td scope="row">Hungary</td>
+      <td>€15 EUR or 7000 HUF</td>
+    </tr>
+    <tr>
+      <td scope="row">Ireland</td>
+      <td>€15 EUR + 23% value-added tax (VAT)</td>
+    </tr>
+    <tr>
+      <td scope="row">Italy</td>
+      <td>€15 EUR</td>
+    </tr>
+    <tr>
+      <td scope="row">Japan</td>
+      <td>¥1,300 JPY</td>
+    </tr>
+    <tr>
+      <td scope="row">Latvia</td>
+      <td>€15 EUR</td>
+    </tr>
+    <tr>
+      <td scope="row">Liechtenstein</td>
+      <td>€15 EUR or 15 CHF</td>
+    </tr>
+    <tr>
+      <td scope="row">Lithuania</td>
+      <td>€15 EUR</td>
+    </tr>
+    <tr>
+      <td scope="row">Luxembourg</td>
+      <td>€15 EUR</td>
+    </tr>
+    <tr>
+      <td scope="row">Malta</td>
+      <td>€15 EUR</td>
+    </tr>
+    <tr>
+      <td scope="row">Mexico</td>
+      <td>$200 MXN</td>
+    </tr>
+    <tr>
+      <td scope="row">Netherlands</td>
+      <td>€15 EUR</td>
+    </tr>
+    <tr>
+      <td scope="row">New Zealand</td>
+      <td>$20 NZD</td>
+    </tr>
+    <tr>
+      <td scope="row">Norway</td>
+      <td>€15 EUR or 200 NOK</td>
+    </tr>
+    <tr>
+      <td scope="row">Poland</td>
+      <td>€15 EUR or 75 PLN</td>
+    </tr>
+    <tr>
+      <td scope="row">Portugal</td>
+      <td>€15 EUR</td>
+    </tr>
+    <tr>
+      <td scope="row">Romania</td>
+      <td>€15 EUR or 75 RON</td>
+    </tr>
+    <tr>
+      <td scope="row">Singapore</td>
+      <td>$16.35 SGD</td>
+    </tr>
+    <tr>
+      <td scope="row">Slovenia</td>
+      <td>€15 EUR</td>
+    </tr>
+    <tr>
+      <td scope="row">Spain</td>
+      <td>€15 EUR</td>
+    </tr>
+    <tr>
+      <td scope="row">Sweden</td>
+      <td>€15 EUR or 150 SEK</td>
+    </tr>
+    <tr>
+      <td scope="row">Switzerland</td>
+      <td>€15 EUR or 15 CHF</td>
+    </tr>
+    <tr>
+      <td scope="row">United Arab Emirates</td>
+      <td>60 AED + 5% value-added tax (VAT)</td>
+    </tr>
+    <tr>
+      <td scope="row">United Kingdom</td>
+      <td>£10 GBP</td>
+    </tr>
+    <tr>
+      <td scope="row">United States</td>
+      <td>$15 USD</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+## Insufficient funds when a chargeback is opened {#insufficient-funds}
+
+If you're using Shopify Payments and you don't have enough funds in your account to cover a chargeback or refund, then the outcome varies depending on your store's location.
+
+<div>
+<table>
+  <caption>Insufficient funds collection methods by location</caption>
+  <thead>
+    <tr>
+      <th scope="col">Location</th>
+      <th scope="col">How funds are collected</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td scope="row">Australia, Belgium, Canada, Czechia, Denmark, Finland, Germany, Ireland, Italy, Netherlands, New Zealand, Portugal, Spain, Sweden, Switzerland, United Kingdom, United States</td>
+      <td>
+        <ul>
+          <li>The balance is debited from your bank account.</li>
+          <li>This debit occurs outside your regular payout schedule.</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <td scope="row">In all other countries</td>
+      <td>The amount is deducted from your future payouts until fully covered.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+### Failed debits when losing a chargeback {#failed-debit-attempts}
+
+If the initial debit attempt fails, then a second attempt is made after 3 business days. If that also fails, then you need to take one of the following actions:
+
+* [Update your Shopify Payments bank account](https://help.shopify.com/en/manual/payments/shopify-payments/configuring-shopify-payments.md#edit-bank-account-information), or
+* [Contact Shopify Support](https://help.shopify.com/en/manual/your-account/contact-shopify-support.md) to manually repay the negative balance.
+
+## Before you contact Shopify Support about a chargeback {#before-contact-support}
+
+Before reaching out to [Shopify Support](https://help.shopify.com/en/manual/your-account/contact-shopify-support.md) about a chargeback or inquiry, gather the following information to help resolve your issue faster:
+
+* The order number(s) affected by the chargeback or inquiry
+* The dispute type (for example, fraudulent transaction, product not received, or subscription canceled)
+* The current chargeback status that displays in your Shopify admin (open, submitted, won, or lost)
+* The evidence submission deadline, if the chargeback is still open
+* A description of the evidence you've already gathered or submitted
+* Whether a debit attempt has failed and which bank account is on file
+* Screenshots of any error messages you've encountered while submitting evidence
+* Steps you've already tried from the [chargeback troubleshooting section](https://help.shopify.com/en/manual/payments/chargebacks/resolve-chargeback.md#troubleshooting)
+
+<aside class="note"><h4>Note</h4><p>Shopify Support can help with technical issues such as submitting evidence, understanding chargeback statuses, and resolving debit failures. Chargeback outcomes are decided by the customer&#39;s bank, not Shopify. Shopify Support can&#39;t reverse a bank&#39;s decision or guarantee a specific outcome.</p>
+</aside>
+
+Having this information ready helps Shopify Support assist you more efficiently.

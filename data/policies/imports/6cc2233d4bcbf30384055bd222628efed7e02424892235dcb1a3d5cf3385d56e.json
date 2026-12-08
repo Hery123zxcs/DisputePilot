@@ -1,0 +1,16 @@
+{
+  "source_id": "S1",
+  "platform": "shopify_payments",
+  "url": "https://help.shopify.com/en/manual/payments/chargebacks/chargeback-process",
+  "original_url": "https://help.shopify.com/en/manual/payments/chargebacks/chargeback-process.md",
+  "section": "Product not received / Physical products",
+  "retrieved_at": "2026-12-01T15:13:29Z",
+  "raw_file": "imports/6cc2233d4bcbf30384055bd222628efed7e02424892235dcb1a3d5cf3385d56e.txt",
+  "content_sha256": "6cc2233d4bcbf30384055bd222628efed7e02424892235dcb1a3d5cf3385d56e",
+  "body": "Physical products Tracking information: Carrier name, tracking number, and delivery status. Delivery confirmation: Proof of delivery, ideally with signature or photo. Shipping address verification: Demonstrate that the item was sent to the address provided at checkout. Carrier communication: Any delivery notifications sent to the customer.",
+  "body_sha256": "780231f6cfc233c3ad27369ca455b7c5a8990943de50d128798bfabbba35065b",
+  "method": "official_https_fetch",
+  "reviewer": "Codex official HTTPS fetch and section verification",
+  "attested_complete": true,
+  "authenticity": "official_https_fetch"
+}

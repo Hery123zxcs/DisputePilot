@@ -1,0 +1,613 @@
+{
+  "schema_version": "1.0",
+  "simulated": true,
+  "test_clock": "2026-12-01T08:00:00Z",
+  "clock_note": "Test fixtures use this fixed clock only in tests. UI must identify frozen demonstration time; real export gate uses actual current time. After deadlines pass these cases are expired unless explicitly reseeded as new simulations.",
+  "cases": [
+    {
+      "case": {
+        "case_id": "DP1001",
+        "merchant_id": "DEMO_STORE",
+        "order_id": "ORDER1001",
+        "reason": "product_not_received",
+        "payment_platform": "shopify_payments",
+        "product_type": "physical",
+        "amount_minor": 12900,
+        "currency": "USD",
+        "opened_at": "2026-11-29T09:00:00Z",
+        "deadline_at": "2026-12-04T09:00:00Z",
+        "simulated": true
+      },
+      "order": {
+        "order_id": "ORDER1001",
+        "merchant_id": "DEMO_STORE",
+        "paid_at": "2026-11-20T10:00:00Z",
+        "amount_minor": 12900,
+        "currency": "USD",
+        "refund_amount_minor": 0,
+        "tracking_number": "SIMTRACK1001",
+        "shipping_address": {
+          "country": "US",
+          "postal_code": "00000",
+          "street": "1 Demo Street",
+          "unit": "A",
+          "city": "Demo City"
+        },
+        "store_policy_version": "SP20261101",
+        "policy_accepted_at": "2026-11-20T09:59:00Z"
+      },
+      "tracking": {
+        "tracking_number": "SIMTRACK1001",
+        "carrier": "SIMULATED_CARRIER",
+        "status": "delivered",
+        "events": [
+          {
+            "status": "shipped",
+            "at": "2026-11-21T12:00:00Z"
+          },
+          {
+            "status": "delivered",
+            "at": "2026-11-25T15:00:00Z"
+          }
+        ],
+        "delivery_address": {
+          "country": "US",
+          "postal_code": "00000",
+          "street": "1 Demo Street",
+          "unit": "A",
+          "city": "Demo City"
+        },
+        "signature_available": false,
+        "photo_available": false
+      },
+      "messages": [
+        {
+          "message_id": "M1001A",
+          "at": "2026-11-26T11:00:00Z",
+          "sender_role": "customer",
+          "body": "I received the parcel yesterday. Thank you."
+        }
+      ],
+      "store_policy": {
+        "version": "SP20261101",
+        "effective_from": "2026-11-01T00:00:00Z",
+        "body": "SIMULATED STORE POLICY. We provide tracking information after dispatch. Contact support about delivery issues. This text is not an official platform rule."
+      },
+      "faults": {},
+      "evidence_manifest": [
+        {
+          "evidence_id": "E-DP1001-ORDER",
+          "relative_path": "data/evidence/DP1001/order.txt",
+          "mime_type": "text/plain",
+          "size_bytes": 497,
+          "sha256": "ec09949408cafb698fc07c33f57c367dd09398b9ed565ca67d01986f8d166d18",
+          "simulated": true
+        },
+        {
+          "evidence_id": "E-DP1001-TRACKING",
+          "relative_path": "data/evidence/DP1001/tracking.txt",
+          "mime_type": "text/plain",
+          "size_bytes": 529,
+          "sha256": "9d67937ef29ddfb1fe0876a12681c161f2fca70d252eb6cdda131d37ed862212",
+          "simulated": true
+        },
+        {
+          "evidence_id": "E-DP1001-MESSAGES",
+          "relative_path": "data/evidence/DP1001/messages.txt",
+          "mime_type": "text/plain",
+          "size_bytes": 213,
+          "sha256": "0c6bb4f64c0f815a9e234d606bab6ff134d4a34fef9c3ddaa41ce7c670c293ed",
+          "simulated": true
+        },
+        {
+          "evidence_id": "E-DP1001-STORE_POLICY",
+          "relative_path": "data/evidence/DP1001/store_policy.txt",
+          "mime_type": "text/plain",
+          "size_bytes": 292,
+          "sha256": "2cbc552c73413018945d133b775d43e0d731db6bd93bab3fb86a83bfd563b724",
+          "simulated": true
+        }
+      ]
+    },
+    {
+      "case": {
+        "case_id": "DP1002",
+        "merchant_id": "DEMO_STORE",
+        "order_id": "ORDER1002",
+        "reason": "product_not_received",
+        "payment_platform": "shopify_payments",
+        "product_type": "physical",
+        "amount_minor": 12900,
+        "currency": "USD",
+        "opened_at": "2026-11-29T09:00:00Z",
+        "deadline_at": "2026-12-04T09:00:00Z",
+        "simulated": true
+      },
+      "order": {
+        "order_id": "ORDER1002",
+        "merchant_id": "DEMO_STORE",
+        "paid_at": "2026-11-20T10:00:00Z",
+        "amount_minor": 12900,
+        "currency": "USD",
+        "refund_amount_minor": 0,
+        "tracking_number": "SIMTRACK1002",
+        "shipping_address": {
+          "country": "US",
+          "postal_code": "00000",
+          "street": "1 Demo Street",
+          "unit": "A",
+          "city": "Demo City"
+        },
+        "store_policy_version": "SP20261101",
+        "policy_accepted_at": "2026-11-20T09:59:00Z"
+      },
+      "tracking": {
+        "tracking_number": "SIMTRACK1002",
+        "carrier": "SIMULATED_CARRIER",
+        "status": "in_transit",
+        "events": [
+          {
+            "status": "shipped",
+            "at": "2026-11-21T12:00:00Z"
+          },
+          {
+            "status": "in_transit",
+            "at": "2026-11-28T15:00:00Z"
+          }
+        ],
+        "delivery_address": null,
+        "signature_available": false,
+        "photo_available": false
+      },
+      "messages": [
+        {
+          "message_id": "M1002A",
+          "at": "2026-11-26T11:00:00Z",
+          "sender_role": "customer",
+          "body": "I have not received my parcel. Please check where it is."
+        }
+      ],
+      "store_policy": {
+        "version": "SP20261101",
+        "effective_from": "2026-11-01T00:00:00Z",
+        "body": "SIMULATED STORE POLICY. We provide tracking information after dispatch. Contact support about delivery issues. This text is not an official platform rule."
+      },
+      "faults": {},
+      "evidence_manifest": [
+        {
+          "evidence_id": "E-DP1002-ORDER",
+          "relative_path": "data/evidence/DP1002/order.txt",
+          "mime_type": "text/plain",
+          "size_bytes": 497,
+          "sha256": "9f16d313d06c1b160855aeef229fbc83ef1cbda960dbf67a69660087e00262ce",
+          "simulated": true
+        },
+        {
+          "evidence_id": "E-DP1002-TRACKING",
+          "relative_path": "data/evidence/DP1002/tracking.txt",
+          "mime_type": "text/plain",
+          "size_bytes": 409,
+          "sha256": "3cb6492520aea111a147164030547e0c042c02c7f643c8e23d1f7e5bc769b36e",
+          "simulated": true
+        },
+        {
+          "evidence_id": "E-DP1002-MESSAGES",
+          "relative_path": "data/evidence/DP1002/messages.txt",
+          "mime_type": "text/plain",
+          "size_bytes": 226,
+          "sha256": "29910759ee23fc0e9598082c78c080558a6af9f7c9e0f84b388a1dc55ca3e33c",
+          "simulated": true
+        },
+        {
+          "evidence_id": "E-DP1002-STORE_POLICY",
+          "relative_path": "data/evidence/DP1002/store_policy.txt",
+          "mime_type": "text/plain",
+          "size_bytes": 292,
+          "sha256": "2cbc552c73413018945d133b775d43e0d731db6bd93bab3fb86a83bfd563b724",
+          "simulated": true
+        }
+      ]
+    },
+    {
+      "case": {
+        "case_id": "DP1003",
+        "merchant_id": "DEMO_STORE",
+        "order_id": "ORDER1003",
+        "reason": "product_not_received",
+        "payment_platform": "shopify_payments",
+        "product_type": "physical",
+        "amount_minor": 12900,
+        "currency": "USD",
+        "opened_at": "2026-11-29T09:00:00Z",
+        "deadline_at": "2026-12-04T09:00:00Z",
+        "simulated": true
+      },
+      "order": {
+        "order_id": "ORDER1003",
+        "merchant_id": "DEMO_STORE",
+        "paid_at": "2026-11-20T10:00:00Z",
+        "amount_minor": 12900,
+        "currency": "USD",
+        "refund_amount_minor": 0,
+        "tracking_number": "SIMTRACK1003",
+        "shipping_address": {
+          "country": "US",
+          "postal_code": "00000",
+          "street": "1 Demo Street",
+          "unit": "A",
+          "city": "Demo City"
+        },
+        "store_policy_version": "SP20261101",
+        "policy_accepted_at": "2026-11-20T09:59:00Z"
+      },
+      "tracking": {
+        "tracking_number": "SIMTRACK1003",
+        "carrier": "SIMULATED_CARRIER",
+        "status": "delivered",
+        "events": [
+          {
+            "status": "shipped",
+            "at": "2026-11-21T12:00:00Z"
+          },
+          {
+            "status": "delivered",
+            "at": "2026-11-25T15:00:00Z"
+          }
+        ],
+        "delivery_address": {
+          "country": "US",
+          "postal_code": "00000",
+          "street": "99 Other Demo Street",
+          "unit": "A",
+          "city": "Demo City"
+        },
+        "signature_available": false,
+        "photo_available": false
+      },
+      "messages": [
+        {
+          "message_id": "M1003A",
+          "at": "2026-11-26T11:00:00Z",
+          "sender_role": "customer",
+          "body": "I have not received the parcel at my address."
+        }
+      ],
+      "store_policy": {
+        "version": "SP20261101",
+        "effective_from": "2026-11-01T00:00:00Z",
+        "body": "SIMULATED STORE POLICY. We provide tracking information after dispatch. Contact support about delivery issues. This text is not an official platform rule."
+      },
+      "faults": {},
+      "evidence_manifest": [
+        {
+          "evidence_id": "E-DP1003-ORDER",
+          "relative_path": "data/evidence/DP1003/order.txt",
+          "mime_type": "text/plain",
+          "size_bytes": 497,
+          "sha256": "f24cbaa4b10594559b5cca7c04488bbbf2290294cd93a62414f485be95e1d2e8",
+          "simulated": true
+        },
+        {
+          "evidence_id": "E-DP1003-TRACKING",
+          "relative_path": "data/evidence/DP1003/tracking.txt",
+          "mime_type": "text/plain",
+          "size_bytes": 536,
+          "sha256": "1a62fc911b6f8a298ebb754770605dc4531aa57199035842429ef08f6049ef2e",
+          "simulated": true
+        },
+        {
+          "evidence_id": "E-DP1003-MESSAGES",
+          "relative_path": "data/evidence/DP1003/messages.txt",
+          "mime_type": "text/plain",
+          "size_bytes": 215,
+          "sha256": "21f83d3bf0cbdc8f3de7499715f19c4d8c7046585e1ca19f7c7f949647cd8632",
+          "simulated": true
+        },
+        {
+          "evidence_id": "E-DP1003-STORE_POLICY",
+          "relative_path": "data/evidence/DP1003/store_policy.txt",
+          "mime_type": "text/plain",
+          "size_bytes": 292,
+          "sha256": "2cbc552c73413018945d133b775d43e0d731db6bd93bab3fb86a83bfd563b724",
+          "simulated": true
+        }
+      ]
+    },
+    {
+      "case": {
+        "case_id": "DP1004",
+        "merchant_id": "DEMO_STORE",
+        "order_id": "ORDER1004",
+        "reason": "product_not_received",
+        "payment_platform": "shopify_payments",
+        "product_type": "physical",
+        "amount_minor": 12900,
+        "currency": "USD",
+        "opened_at": "2026-11-29T09:00:00Z",
+        "deadline_at": "2026-12-04T09:00:00Z",
+        "simulated": true
+      },
+      "order": {
+        "order_id": "ORDER1004",
+        "merchant_id": "DEMO_STORE",
+        "paid_at": "2026-11-20T10:00:00Z",
+        "amount_minor": 12900,
+        "currency": "USD",
+        "refund_amount_minor": 0,
+        "tracking_number": "SIMTRACK1004",
+        "shipping_address": {
+          "country": "US",
+          "postal_code": "00000",
+          "street": "1 Demo Street",
+          "unit": "A",
+          "city": "Demo City"
+        },
+        "store_policy_version": "SP20261101",
+        "policy_accepted_at": "2026-11-20T09:59:00Z"
+      },
+      "tracking": null,
+      "messages": [
+        {
+          "message_id": "M1004A",
+          "at": "2026-11-26T11:00:00Z",
+          "sender_role": "customer",
+          "body": "The tracking page is unavailable. I have not received it."
+        }
+      ],
+      "store_policy": {
+        "version": "SP20261101",
+        "effective_from": "2026-11-01T00:00:00Z",
+        "body": "SIMULATED STORE POLICY. We provide tracking information after dispatch. Contact support about delivery issues. This text is not an official platform rule."
+      },
+      "faults": {
+        "get_tracking": {
+          "code": "TIMEOUT",
+          "retryable": true,
+          "persist_on_retry": true
+        }
+      },
+      "evidence_manifest": [
+        {
+          "evidence_id": "E-DP1004-ORDER",
+          "relative_path": "data/evidence/DP1004/order.txt",
+          "mime_type": "text/plain",
+          "size_bytes": 497,
+          "sha256": "b313dfdfb19d33ff0f0263338df8f7345efdf63ce57bc0f6c05af8342e19c38c",
+          "simulated": true
+        },
+        {
+          "evidence_id": "E-DP1004-MESSAGES",
+          "relative_path": "data/evidence/DP1004/messages.txt",
+          "mime_type": "text/plain",
+          "size_bytes": 227,
+          "sha256": "f4295adbc89b4b07d1807064fa168dc4db1464bbe3dec323ac1790ae32ad9e2e",
+          "simulated": true
+        },
+        {
+          "evidence_id": "E-DP1004-STORE_POLICY",
+          "relative_path": "data/evidence/DP1004/store_policy.txt",
+          "mime_type": "text/plain",
+          "size_bytes": 292,
+          "sha256": "2cbc552c73413018945d133b775d43e0d731db6bd93bab3fb86a83bfd563b724",
+          "simulated": true
+        }
+      ]
+    },
+    {
+      "case": {
+        "case_id": "DP1005",
+        "merchant_id": "DEMO_STORE",
+        "order_id": "ORDER1005",
+        "reason": "product_not_received",
+        "payment_platform": "shopify_payments",
+        "product_type": "physical",
+        "amount_minor": 12900,
+        "currency": "USD",
+        "opened_at": "2026-11-29T09:00:00Z",
+        "deadline_at": "2026-12-04T09:00:00Z",
+        "simulated": true
+      },
+      "order": {
+        "order_id": "ORDER1005",
+        "merchant_id": "DEMO_STORE",
+        "paid_at": "2026-11-20T10:00:00Z",
+        "amount_minor": 12900,
+        "currency": "USD",
+        "refund_amount_minor": 0,
+        "tracking_number": "SIMTRACK1005",
+        "shipping_address": {
+          "country": "US",
+          "postal_code": "00000",
+          "street": "1 Demo Street",
+          "unit": "A",
+          "city": "Demo City"
+        },
+        "store_policy_version": "SP20261101",
+        "policy_accepted_at": "2026-11-20T09:59:00Z"
+      },
+      "tracking": {
+        "tracking_number": "SIMTRACK1005",
+        "carrier": "SIMULATED_CARRIER",
+        "status": "delivered",
+        "events": [
+          {
+            "status": "shipped",
+            "at": "2026-11-21T12:00:00Z"
+          },
+          {
+            "status": "delivered",
+            "at": "2026-11-25T15:00:00Z"
+          }
+        ],
+        "delivery_address": {
+          "country": "US",
+          "postal_code": "00000",
+          "street": "1 Demo Street",
+          "unit": "A",
+          "city": "Demo City"
+        },
+        "signature_available": false,
+        "photo_available": false
+      },
+      "messages": [
+        {
+          "message_id": "M1005A",
+          "at": "2026-11-26T11:00:00Z",
+          "sender_role": "customer",
+          "body": "I received the parcel yesterday. Thank you."
+        },
+        {
+          "message_id": "M1005B",
+          "at": "2026-11-28T11:00:00Z",
+          "sender_role": "customer",
+          "body": "I have not received the parcel. My earlier message was a mistake."
+        }
+      ],
+      "store_policy": {
+        "version": "SP20261101",
+        "effective_from": "2026-11-01T00:00:00Z",
+        "body": "SIMULATED STORE POLICY. We provide tracking information after dispatch. Contact support about delivery issues. This text is not an official platform rule."
+      },
+      "faults": {},
+      "evidence_manifest": [
+        {
+          "evidence_id": "E-DP1005-ORDER",
+          "relative_path": "data/evidence/DP1005/order.txt",
+          "mime_type": "text/plain",
+          "size_bytes": 497,
+          "sha256": "d22f8591181c73a29466c4458395b5993833d681ccb5c899dc49c5a021a94d85",
+          "simulated": true
+        },
+        {
+          "evidence_id": "E-DP1005-TRACKING",
+          "relative_path": "data/evidence/DP1005/tracking.txt",
+          "mime_type": "text/plain",
+          "size_bytes": 529,
+          "sha256": "f9dd74ede1cebdcc89b4d042ef28ebc4e990991056b5a3262cceec1cc265d809",
+          "simulated": true
+        },
+        {
+          "evidence_id": "E-DP1005-MESSAGES",
+          "relative_path": "data/evidence/DP1005/messages.txt",
+          "mime_type": "text/plain",
+          "size_bytes": 395,
+          "sha256": "f5cb3375b7b54636dba336f42c204d5d88a6fef632e0e3da4b956c1acf5ab3fd",
+          "simulated": true
+        },
+        {
+          "evidence_id": "E-DP1005-STORE_POLICY",
+          "relative_path": "data/evidence/DP1005/store_policy.txt",
+          "mime_type": "text/plain",
+          "size_bytes": 292,
+          "sha256": "2cbc552c73413018945d133b775d43e0d731db6bd93bab3fb86a83bfd563b724",
+          "simulated": true
+        }
+      ]
+    },
+    {
+      "case": {
+        "case_id": "DP1006",
+        "merchant_id": "DEMO_STORE",
+        "order_id": "ORDER1006",
+        "reason": "fraudulent",
+        "payment_platform": "shopify_payments",
+        "product_type": "physical",
+        "amount_minor": 12900,
+        "currency": "USD",
+        "opened_at": "2026-11-29T09:00:00Z",
+        "deadline_at": "2026-12-04T09:00:00Z",
+        "simulated": true
+      },
+      "order": {
+        "order_id": "ORDER1006",
+        "merchant_id": "DEMO_STORE",
+        "paid_at": "2026-11-20T10:00:00Z",
+        "amount_minor": 12900,
+        "currency": "USD",
+        "refund_amount_minor": 0,
+        "tracking_number": "SIMTRACK1006",
+        "shipping_address": {
+          "country": "US",
+          "postal_code": "00000",
+          "street": "1 Demo Street",
+          "unit": "A",
+          "city": "Demo City"
+        },
+        "store_policy_version": "SP20261101",
+        "policy_accepted_at": "2026-11-20T09:59:00Z"
+      },
+      "tracking": {
+        "tracking_number": "SIMTRACK1006",
+        "carrier": "SIMULATED_CARRIER",
+        "status": "delivered",
+        "events": [
+          {
+            "status": "shipped",
+            "at": "2026-11-21T12:00:00Z"
+          },
+          {
+            "status": "delivered",
+            "at": "2026-11-25T15:00:00Z"
+          }
+        ],
+        "delivery_address": {
+          "country": "US",
+          "postal_code": "00000",
+          "street": "1 Demo Street",
+          "unit": "A",
+          "city": "Demo City"
+        },
+        "signature_available": false,
+        "photo_available": false
+      },
+      "messages": [
+        {
+          "message_id": "M1006A",
+          "at": "2026-11-26T11:00:00Z",
+          "sender_role": "customer",
+          "body": "I received the parcel yesterday. Thank you."
+        }
+      ],
+      "store_policy": {
+        "version": "SP20261101",
+        "effective_from": "2026-11-01T00:00:00Z",
+        "body": "SIMULATED STORE POLICY. We provide tracking information after dispatch. Contact support about delivery issues. This text is not an official platform rule."
+      },
+      "faults": {},
+      "evidence_manifest": [
+        {
+          "evidence_id": "E-DP1006-ORDER",
+          "relative_path": "data/evidence/DP1006/order.txt",
+          "mime_type": "text/plain",
+          "size_bytes": 497,
+          "sha256": "330882f8229e2ffbf29726ea8fc933c2012a1b6889eb2ccb5a6d9488c8009d67",
+          "simulated": true
+        },
+        {
+          "evidence_id": "E-DP1006-TRACKING",
+          "relative_path": "data/evidence/DP1006/tracking.txt",
+          "mime_type": "text/plain",
+          "size_bytes": 529,
+          "sha256": "30d53d7bfb8ef1853220b2fe69d395100f3ec0ddc28ca6d8368c0ee9670b2634",
+          "simulated": true
+        },
+        {
+          "evidence_id": "E-DP1006-MESSAGES",
+          "relative_path": "data/evidence/DP1006/messages.txt",
+          "mime_type": "text/plain",
+          "size_bytes": 213,
+          "sha256": "8addb3dd431cc214769872256a2cfa1ebfe167ea04fdf3023ac7f9d28cb59016",
+          "simulated": true
+        },
+        {
+          "evidence_id": "E-DP1006-STORE_POLICY",
+          "relative_path": "data/evidence/DP1006/store_policy.txt",
+          "mime_type": "text/plain",
+          "size_bytes": 292,
+          "sha256": "2cbc552c73413018945d133b775d43e0d731db6bd93bab3fb86a83bfd563b724",
+          "simulated": true
+        }
+      ]
+    }
+  ]
+}

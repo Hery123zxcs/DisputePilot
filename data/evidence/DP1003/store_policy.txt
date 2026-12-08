@@ -1,0 +1,6 @@
+SIMULATED EVIDENCE FOR PRODUCT DEMONSTRATION ONLY
+{
+  "version": "SP20261101",
+  "effective_from": "2026-11-01T00:00:00Z",
+  "body": "SIMULATED STORE POLICY. We provide tracking information after dispatch. Contact support about delivery issues. This text is not an official platform rule."
+}

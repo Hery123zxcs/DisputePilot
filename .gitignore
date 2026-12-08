@@ -1,0 +1,40 @@
+# Sensitive configuration
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.key
+*.pem
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local database and logs
+*.sqlite
+*.sqlite3
+*.db
+*.log
+
+# Local environment
+work/
+.vscode/
+.idea/
+Thumbs.db
+
+# Generated files
+*.zip
+evaluation/
+
+# Local RAG assets
+data/chroma/
+data/embedding/
+
+# Server logs
+*.stderr
+*.stdout
+*.sqlite3-wal
+*.sqlite3-shm

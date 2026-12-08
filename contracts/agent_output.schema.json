@@ -1,0 +1,93 @@
+{
+  "type": "object",
+  "properties": {
+    "collected_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "missing_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "conflicting_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "policy_references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "risk_flags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "recommendation_basis": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "case_id": {
+      "type": "string"
+    },
+    "dispute_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "recommended_action": {
+      "enum": [
+        "contest",
+        "accept_dispute",
+        "needs_evidence",
+        "human_intervention"
+      ]
+    },
+    "appeal_draft": {
+      "type": "string"
+    },
+    "task_status": {
+      "enum": [
+        "ready_for_review",
+        "needs_evidence",
+        "manual_review",
+        "failed",
+        "timed_out",
+        "out_of_scope"
+      ]
+    },
+    "human_review_required": {
+      "const": true
+    }
+  },
+  "required": [
+    "collected_evidence",
+    "missing_evidence",
+    "conflicting_evidence",
+    "policy_references",
+    "risk_flags",
+    "recommendation_basis",
+    "case_id",
+    "dispute_type",
+    "recommended_action",
+    "appeal_draft",
+    "task_status",
+    "human_review_required"
+  ],
+  "additionalProperties": false
+}

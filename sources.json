@@ -1,0 +1,134 @@
+{
+  "checked_on": "2026-12-01",
+  "full_text_included": false,
+  "index_built": false,
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Shopify chargeback process",
+      "url": "https://help.shopify.com/en/manual/payments/chargebacks/chargeback-process",
+      "platform": "shopify_payments",
+      "rag_eligible": true,
+      "sections": [
+        "Product not received",
+        "Provide the best evidence against a chargeback or inquiry"
+      ],
+      "purpose": "实体商品证据要求与平台原生能力",
+      "checked_on": "2026-12-01",
+      "snapshot_sha256": null,
+      "snapshot_status": "to_be_ingested"
+    },
+    {
+      "source_id": "S2",
+      "title": "Stripe dispute sample evidence packets",
+      "url": "https://docs.stripe.com/disputes/visual-evidence",
+      "platform": "stripe",
+      "rag_eligible": true,
+      "sections": [
+        "Product not received > Physical product"
+      ],
+      "purpose": "未收货证据组织参考",
+      "checked_on": "2026-12-01",
+      "snapshot_sha256": null,
+      "snapshot_status": "to_be_ingested"
+    },
+    {
+      "source_id": "S3",
+      "title": "Stripe respond to disputes",
+      "url": "https://docs.stripe.com/disputes/responding",
+      "platform": "stripe",
+      "rag_eligible": true,
+      "sections": [
+        "Submit evidence through the Dashboard"
+      ],
+      "purpose": "截止时间与Stripe专用提交限制",
+      "checked_on": "2026-12-01",
+      "snapshot_sha256": null,
+      "snapshot_status": "to_be_ingested"
+    },
+    {
+      "source_id": "S4",
+      "title": "Stripe Smart Disputes",
+      "url": "https://docs.stripe.com/disputes/smart-disputes",
+      "platform": "stripe",
+      "rag_eligible": false,
+      "sections": [
+        "How it works"
+      ],
+      "purpose": "竞品能力",
+      "checked_on": "2026-12-01",
+      "snapshot_sha256": null,
+      "snapshot_status": "to_be_ingested"
+    },
+    {
+      "source_id": "S5",
+      "title": "Chargeflow integrations",
+      "url": "https://help.chargeflow.io/en/articles/6452122-which-platforms-and-integrations-do-you-currently-support",
+      "platform": "chargeflow",
+      "rag_eligible": false,
+      "sections": [
+        "Customer Communication"
+      ],
+      "purpose": "竞品集成能力",
+      "checked_on": "2026-12-01",
+      "snapshot_sha256": null,
+      "snapshot_status": "to_be_ingested"
+    },
+    {
+      "source_id": "S6",
+      "title": "Chargeflow automate a chargeback dispute",
+      "url": "https://docs.chargeflow.io/docs/merchants/recover/automate-a-chargeback-dispute",
+      "platform": "chargeflow",
+      "rag_eligible": false,
+      "sections": [
+        "Automate a chargeback dispute"
+      ],
+      "purpose": "竞品自动组包与提交",
+      "checked_on": "2026-12-01",
+      "snapshot_sha256": null,
+      "snapshot_status": "to_be_ingested"
+    },
+    {
+      "source_id": "S7",
+      "title": "Disputifier response timing",
+      "url": "https://intercom.help/disputifier-bcd86c5ce710/en/articles/9829243-when-will-my-chargeback-s-be-answered",
+      "platform": "disputifier",
+      "rag_eligible": false,
+      "sections": [
+        "Response schedule by processor"
+      ],
+      "purpose": "竞品回应时间安排",
+      "checked_on": "2026-12-01",
+      "snapshot_sha256": null,
+      "snapshot_status": "to_be_ingested"
+    },
+    {
+      "source_id": "T1",
+      "title": "DeepSeek Tool Calls",
+      "url": "https://api-docs.deepseek.com/guides/tool_calls/",
+      "platform": "deepseek",
+      "rag_eligible": false,
+      "sections": [
+        "Non-thinking Mode"
+      ],
+      "purpose": "真实工具调用技术参考",
+      "checked_on": "2026-12-01",
+      "snapshot_sha256": null,
+      "snapshot_status": "to_be_ingested"
+    },
+    {
+      "source_id": "T2",
+      "title": "Chroma Embedding Functions",
+      "url": "https://docs.trychroma.com/docs/embeddings/embedding-functions",
+      "platform": "chroma",
+      "rag_eligible": false,
+      "sections": [
+        "Default: all-MiniLM-L6-v2"
+      ],
+      "purpose": "本地嵌入及首次下载技术参考",
+      "checked_on": "2026-12-01",
+      "snapshot_sha256": null,
+      "snapshot_status": "to_be_ingested"
+    }
+  ]
+}

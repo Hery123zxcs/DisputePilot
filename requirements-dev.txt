@@ -1,0 +1,2 @@
+# Optional browser regression tooling; not needed to launch the product.
+playwright==1.65.3

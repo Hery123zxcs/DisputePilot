@@ -1,0 +1,15 @@
+SIMULATED EVIDENCE FOR PRODUCT DEMONSTRATION ONLY
+[
+  {
+    "message_id": "M1005A",
+    "at": "2026-11-26T11:00:00Z",
+    "sender_role": "customer",
+    "body": "I received the parcel yesterday. Thank you."
+  },
+  {
+    "message_id": "M1005B",
+    "at": "2026-11-28T11:00:00Z",
+    "sender_role": "customer",
+    "body": "I have not received the parcel. My earlier message was a mistake."
+  }
+]

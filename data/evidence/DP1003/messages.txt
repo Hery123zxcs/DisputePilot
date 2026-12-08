@@ -1,0 +1,9 @@
+SIMULATED EVIDENCE FOR PRODUCT DEMONSTRATION ONLY
+[
+  {
+    "message_id": "M1003A",
+    "at": "2026-11-26T11:00:00Z",
+    "sender_role": "customer",
+    "body": "I have not received the parcel at my address."
+  }
+]

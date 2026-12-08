@@ -1,0 +1,19 @@
+SIMULATED EVIDENCE FOR PRODUCT DEMONSTRATION ONLY
+{
+  "tracking_number": "SIMTRACK1002",
+  "carrier": "SIMULATED_CARRIER",
+  "status": "in_transit",
+  "events": [
+    {
+      "status": "shipped",
+      "at": "2026-11-21T12:00:00Z"
+    },
+    {
+      "status": "in_transit",
+      "at": "2026-11-28T15:00:00Z"
+    }
+  ],
+  "delivery_address": null,
+  "signature_available": false,
+  "photo_available": false
+}

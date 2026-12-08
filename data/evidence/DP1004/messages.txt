@@ -1,0 +1,9 @@
+SIMULATED EVIDENCE FOR PRODUCT DEMONSTRATION ONLY
+[
+  {
+    "message_id": "M1004A",
+    "at": "2026-11-26T11:00:00Z",
+    "sender_role": "customer",
+    "body": "The tracking page is unavailable. I have not received it."
+  }
+]

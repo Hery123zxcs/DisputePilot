@@ -1,0 +1,25 @@
+SIMULATED EVIDENCE FOR PRODUCT DEMONSTRATION ONLY
+{
+  "tracking_number": "SIMTRACK1001",
+  "carrier": "SIMULATED_CARRIER",
+  "status": "delivered",
+  "events": [
+    {
+      "status": "shipped",
+      "at": "2026-11-21T12:00:00Z"
+    },
+    {
+      "status": "delivered",
+      "at": "2026-11-25T15:00:00Z"
+    }
+  ],
+  "delivery_address": {
+    "country": "US",
+    "postal_code": "00000",
+    "street": "1 Demo Street",
+    "unit": "A",
+    "city": "Demo City"
+  },
+  "signature_available": false,
+  "photo_available": false
+}

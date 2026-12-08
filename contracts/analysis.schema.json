@@ -1,0 +1,247 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "case_id": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "simulated": {
+      "const": true
+    },
+    "disposition": {
+      "enum": [
+        "eligible_for_draft",
+        "needs_evidence",
+        "manual_review",
+        "out_of_scope"
+      ]
+    },
+    "summary_zh": {
+      "type": "string"
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "fact_id": {
+            "type": "string"
+          },
+          "claim": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "structured_fact",
+              "semantic_claim"
+            ]
+          },
+          "supports": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "evidence_id": {
+                  "type": "string"
+                },
+                "locator": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "quote_start": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "quote_end": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "evidence_id",
+                "locator",
+                "quote",
+                "quote_start",
+                "quote_end"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "fact_id",
+          "claim",
+          "kind",
+          "supports"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "issue_id": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "critical",
+              "major",
+              "minor"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "next_action": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "issue_id",
+          "code",
+          "severity",
+          "description",
+          "evidence_ids",
+          "next_action"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "rule_references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": {
+            "type": "string"
+          },
+          "chunk_id": {
+            "type": "string"
+          },
+          "platform": {
+            "enum": [
+              "shopify_payments",
+              "stripe"
+            ]
+          },
+          "section": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "retrieved_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "snapshot_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "source_id",
+          "chunk_id",
+          "platform",
+          "section",
+          "url",
+          "retrieved_at",
+          "snapshot_sha256"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "response_blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text_en": {
+            "type": "string"
+          },
+          "fact_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "text_en",
+          "fact_ids"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "case_id",
+    "run_id",
+    "simulated",
+    "disposition",
+    "summary_zh",
+    "facts",
+    "issues",
+    "rule_references",
+    "response_blocks"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DisputePilotAnalysis",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "disposition": {
+            "const": "eligible_for_draft"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "response_blocks": {
+            "minItems": 1
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "response_blocks": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+SIMULATED EVIDENCE FOR PRODUCT DEMONSTRATION ONLY
+{
+  "order_id": "ORDER1003",
+  "merchant_id": "DEMO_STORE",
+  "paid_at": "2026-11-20T10:00:00Z",
+  "amount_minor": 12900,
+  "currency": "USD",
+  "refund_amount_minor": 0,
+  "tracking_number": "SIMTRACK1003",
+  "shipping_address": {
+    "country": "US",
+    "postal_code": "00000",
+    "street": "1 Demo Street",
+    "unit": "A",
+    "city": "Demo City"
+  },
+  "store_policy_version": "SP20261101",
+  "policy_accepted_at": "2026-11-20T09:59:00Z"
+}
