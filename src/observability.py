@@ -7,6 +7,7 @@ def stamp(): return datetime.now(timezone.utc).isoformat()
 def source_of(task):
     payload=task.get('payload',{})
     kind=payload.get('execution',{}).get('kind')
+    if kind=='preflight_only': return 'Workflow 预检阻断 · 未调用模型'
     if kind: return {'real_llm':'真实模型 API','mock':'Mock 测试','workflow':'固定 Workflow','unknown':'未标识客户端'}.get(kind,'未标识客户端')
     if task.get('mode')=='workflow': return '固定 Workflow'
     models=[e.get('model') for e in payload.get('telemetry',{}).get('llm_requests',[])]

@@ -27,7 +27,9 @@ Thumbs.db
 
 # Generated files
 *.zip
-evaluation/
+/evaluation/*
+!/evaluation/V1.2_ARCHITECTURE_COMPARISON.md
+!/evaluation/V1.2_ARCHITECTURE_COMPARISON.json
 
 # Local RAG assets
 data/chroma/
@@ -38,3 +40,17 @@ data/embedding/
 *.stdout
 *.sqlite3-wal
 *.sqlite3-shm
+# Private runtime artifacts and database sidecars
+*.db-*
+*.sqlite-*
+*.sqlite3-*
+*.db.*
+*.sqlite.*
+*.sqlite3.*
+*.log.*
+*.pfx
+*.p12
+secrets.toml
+logs/
+exports/
+data/policies/manifest.next.json

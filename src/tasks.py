@@ -10,7 +10,12 @@ def save(task_id,case_id,state,mode=None,payload=None):
         c.execute('CREATE TABLE IF NOT EXISTS tasks (task_id TEXT PRIMARY KEY,case_id TEXT,mode TEXT,status TEXT,created_at TEXT,updated_at TEXT,payload TEXT)')
         row=c.execute('SELECT mode,payload FROM tasks WHERE task_id=?',(task_id,)).fetchone()
         mode=mode or (row[0] if row else 'workflow')
-        content=json.dumps(payload,ensure_ascii=False) if payload is not None else (row[1] if row else '{}')
+        if payload is None: payload=json.loads(row[1]) if row else {}
+        if 'workflow' in payload and state not in ('pending','running'):
+            payload['workflow']['final_status']=state
+            if state in ('reviewed','ready_for_review','exported'):
+                payload['workflow']['stage']='exported' if state=='exported' else 'human_review'
+        content=json.dumps(payload,ensure_ascii=False)
         stamp=now().isoformat()
         c.execute('INSERT INTO tasks VALUES (?,?,?,?,?,?,?) ON CONFLICT(task_id) DO UPDATE SET status=excluded.status,updated_at=excluded.updated_at,payload=excluded.payload',
                   (task_id,case_id,mode,state,stamp,stamp,content))

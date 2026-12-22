@@ -1,0 +1,25 @@
+flowchart TB
+  A[选择模拟案件与架构] --> B{执行路径}
+  B -->|固定| C[读取案件并检查范围与风险]
+  B -->|混合| D{确定性预检通过}
+  D -->|否| X[范围外或转人工]
+  D -->|是| E[模型选择工具与参数]
+  E --> F{工具执行与预算检查}
+  F -->|仍需查询且有预算| E
+  F -->|不可恢复错误或超限| Y[停止并保留执行轨迹]
+  F -->|返回候选结果| G[核对原始证据、规则与事实]
+  C -->|范围外| X
+  C -->|范围内| G
+  G -->|冲突、缺失或校验失败| H[人工处理、补证或阻断]
+  G -->|符合条件| I[待审核英文草稿]
+  I --> J[人工审核与确认]
+  J -->|调整段落后审核失效| I
+  J --> K{导出闸门与指纹复核}
+  K -->|拒绝| H
+  K -->|通过| Z[下载 ZIP · 不自动提交]
+  class A,E,G main
+  class J,Z safe
+  class X,Y,H warn
+  classDef main fill:#163b6c,color:#fff,stroke:#163b6c
+  classDef safe fill:#e1f5ef,color:#075749,stroke:#439982
+  classDef warn fill:#fff3de,color:#813e08,stroke:#cc8d36

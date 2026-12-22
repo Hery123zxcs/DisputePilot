@@ -1,0 +1,1708 @@
+{
+  "excluded_pilot": {
+    "start_utc": "2026-12-22T09:40:37.839336+00:00",
+    "test_clock": "2026-12-01T08:00:00Z",
+    "manifest_sha256": "1ace2e3d052db0e223990c9cb6cb19e4c6cdf2ad52dc796601acc0a38aa28285",
+    "cases_sha256": "ffb5a03034b7ab74536f8316881bd510fa41bd76b7351e8f1aad6c2477ccbcaa",
+    "model": "deepseek-flash",
+    "runs": [
+      {
+        "case": "DP1001",
+        "mode": "workflow",
+        "expected": "ready_for_review",
+        "actual": "ready_for_review",
+        "match": true,
+        "error": null,
+        "elapsed_ms": 122.63,
+        "tools": [],
+        "tool_count": 0,
+        "retries": 0,
+        "rag_queries": 1,
+        "llm": [],
+        "llm_count": 0,
+        "input": 0,
+        "output": 0,
+        "cache_hit": 0,
+        "api_cost": 0,
+        "issues": [
+          "NO_PHOTO_SIGNATURE"
+        ],
+        "validation": true,
+        "facts": 11,
+        "distinct_sources": 11,
+        "available_fact_slots": 11,
+        "rule_refs": 1,
+        "draft_blocks": 11,
+        "unreviewed_export_blocks": [
+          "REVIEW_REQUIRED"
+        ],
+        "human_action": "ready_for_review",
+        "review_performed": false,
+        "policy_in_source": true,
+        "policy_query": false,
+        "input_unchanged": true
+      },
+      {
+        "case": "DP1001",
+        "mode": "workflow_single_agent",
+        "expected": "ready_for_review",
+        "actual": "failed",
+        "match": false,
+        "error": "UPSTREAM_ERROR",
+        "elapsed_ms": 1172.96,
+        "tools": [
+          {
+            "tool": "get_order",
+            "ok": true,
+            "retry": 0,
+            "error": null,
+            "elapsed_ms": 0
+          },
+          {
+            "tool": "get_customer_messages",
+            "ok": true,
+            "retry": 0,
+            "error": null,
+            "elapsed_ms": 0
+          },
+          {
+            "tool": "search_official_rules",
+            "ok": false,
+            "retry": 0,
+            "error": "UPSTREAM_ERROR",
+            "elapsed_ms": 0
+          },
+          {
+            "tool": "search_official_rules",
+            "ok": false,
+            "retry": 1,
+            "error": "UPSTREAM_ERROR",
+            "elapsed_ms": 0
+          }
+        ],
+        "tool_count": 4,
+        "retries": 1,
+        "rag_queries": 0,
+        "llm": [
+          {
+            "response_model": "deepseek-flash",
+            "status": "ok",
+            "elapsed_ms": 1047,
+            "usage": {
+              "prompt_tokens": 1248,
+              "completion_tokens": 144,
+              "total_tokens": 1392,
+              "prompt_tokens_details": {
+                "cached_tokens": 1024
+              },
+              "prompt_cache_hit_tokens": 1024,
+              "prompt_cache_miss_tokens": 224
+            }
+          }
+        ],
+        "llm_count": 1,
+        "input": 1248,
+        "output": 144,
+        "cache_hit": 1024,
+        "api_cost": null,
+        "issues": [
+          "NO_PHOTO_SIGNATURE",
+          "UPSTREAM_ERROR"
+        ],
+        "validation": true,
+        "facts": 0,
+        "distinct_sources": 0,
+        "available_fact_slots": 11,
+        "rule_refs": 0,
+        "draft_blocks": 0,
+        "unreviewed_export_blocks": [
+          "CRITICAL_ISSUES",
+          "NOT_READY",
+          "RULES_MISSING"
+        ],
+        "human_action": "failed",
+        "review_performed": false,
+        "policy_in_source": true,
+        "policy_query": false,
+        "input_unchanged": true
+      },
+      {
+        "case": "DP1002",
+        "mode": "workflow_single_agent",
+        "expected": "needs_evidence",
+        "actual": "failed",
+        "match": false,
+        "error": "UPSTREAM_ERROR",
+        "elapsed_ms": 1244.19,
+        "tools": [
+          {
+            "tool": "get_order",
+            "ok": true,
+            "retry": 0,
+            "error": null,
+            "elapsed_ms": 0
+          },
+          {
+            "tool": "get_customer_messages",
+            "ok": true,
+            "retry": 0,
+            "error": null,
+            "elapsed_ms": 0
+          },
+          {
+            "tool": "search_official_rules",
+            "ok": false,
+            "retry": 0,
+            "error": "UPSTREAM_ERROR",
+            "elapsed_ms": 0
+          },
+          {
+            "tool": "search_official_rules",
+            "ok": false,
+            "retry": 1,
+            "error": "UPSTREAM_ERROR",
+            "elapsed_ms": 0
+          }
+        ],
+        "tool_count": 4,
+        "retries": 1,
+        "rag_queries": 0,
+        "llm": [
+          {
+            "response_model": "deepseek-flash",
+            "status": "ok",
+            "elapsed_ms": 1109,
+            "usage": {
+              "prompt_tokens": 1248,
+              "completion_tokens": 147,
+              "total_tokens": 1395,
+              "prompt_tokens_details": {
+                "cached_tokens": 896
+              },
+              "prompt_cache_hit_tokens": 896,
+              "prompt_cache_miss_tokens": 352
+            }
+          }
+        ],
+        "llm_count": 1,
+        "input": 1248,
+        "output": 147,
+        "cache_hit": 896,
+        "api_cost": null,
+        "issues": [
+          "ADDRESS_UNKNOWN",
+          "IN_TRANSIT",
+          "NO_PHOTO_SIGNATURE",
+          "UPSTREAM_ERROR"
+        ],
+        "validation": true,
+        "facts": 0,
+        "distinct_sources": 0,
+        "available_fact_slots": 11,
+        "rule_refs": 0,
+        "draft_blocks": 0,
+        "unreviewed_export_blocks": [
+          "CRITICAL_ISSUES",
+          "NOT_DELIVERED",
+          "NOT_READY",
+          "RULES_MISSING"
+        ],
+        "human_action": "failed",
+        "review_performed": false,
+        "policy_in_source": true,
+        "policy_query": false,
+        "input_unchanged": true
+      },
+      {
+        "case": "DP1002",
+        "mode": "workflow",
+        "expected": "needs_evidence",
+        "actual": "needs_evidence",
+        "match": true,
+        "error": null,
+        "elapsed_ms": 109.53,
+        "tools": [],
+        "tool_count": 0,
+        "retries": 0,
+        "rag_queries": 1,
+        "llm": [],
+        "llm_count": 0,
+        "input": 0,
+        "output": 0,
+        "cache_hit": 0,
+        "api_cost": 0,
+        "issues": [
+          "ADDRESS_UNKNOWN",
+          "IN_TRANSIT",
+          "NO_PHOTO_SIGNATURE"
+        ],
+        "validation": true,
+        "facts": 11,
+        "distinct_sources": 11,
+        "available_fact_slots": 11,
+        "rule_refs": 1,
+        "draft_blocks": 0,
+        "unreviewed_export_blocks": [
+          "CRITICAL_ISSUES",
+          "NOT_DELIVERED",
+          "NOT_READY"
+        ],
+        "human_action": "needs_evidence",
+        "review_performed": false,
+        "policy_in_source": true,
+        "policy_query": false,
+        "input_unchanged": true
+      },
+      {
+        "case": "DP1003",
+        "mode": "workflow",
+        "expected": "manual_review",
+        "actual": "manual_review",
+        "match": true,
+        "error": null,
+        "elapsed_ms": 118.42,
+        "tools": [],
+        "tool_count": 0,
+        "retries": 0,
+        "rag_queries": 1,
+        "llm": [],
+        "llm_count": 0,
+        "input": 0,
+        "output": 0,
+        "cache_hit": 0,
+        "api_cost": 0,
+        "issues": [
+          "ADDRESS_MISMATCH",
+          "DELIVERY_DENIAL",
+          "NO_PHOTO_SIGNATURE"
+        ],
+        "validation": true,
+        "facts": 11,
+        "distinct_sources": 11,
+        "available_fact_slots": 11,
+        "rule_refs": 1,
+        "draft_blocks": 0,
+        "unreviewed_export_blocks": [
+          "ADDRESS_MISMATCH",
+          "CRITICAL_ISSUES",
+          "NOT_READY"
+        ],
+        "human_action": "manual_review",
+        "review_performed": false,
+        "policy_in_source": true,
+        "policy_query": false,
+        "input_unchanged": true
+      },
+      {
+        "case": "DP1003",
+        "mode": "workflow_single_agent",
+        "expected": "manual_review",
+        "actual": "failed",
+        "match": false,
+        "error": "UPSTREAM_ERROR",
+        "elapsed_ms": 1262.79,
+        "tools": [
+          {
+            "tool": "get_order",
+            "ok": true,
+            "retry": 0,
+            "error": null,
+            "elapsed_ms": 0
+          },
+          {
+            "tool": "get_customer_messages",
+            "ok": true,
+            "retry": 0,
+            "error": null,
+            "elapsed_ms": 0
+          },
+          {
+            "tool": "search_official_rules",
+            "ok": false,
+            "retry": 0,
+            "error": "UPSTREAM_ERROR",
+            "elapsed_ms": 0
+          },
+          {
+            "tool": "search_official_rules",
+            "ok": false,
+            "retry": 1,
+            "error": "UPSTREAM_ERROR",
+            "elapsed_ms": 0
+          }
+        ],
+        "tool_count": 4,
+        "retries": 1,
+        "rag_queries": 0,
+        "llm": [
+          {
+            "response_model": "deepseek-flash",
+            "status": "ok",
+            "elapsed_ms": 1125,
+            "usage": {
+              "prompt_tokens": 1248,
+              "completion_tokens": 146,
+              "total_tokens": 1394,
+              "prompt_tokens_details": {
+                "cached_tokens": 1024
+              },
+              "prompt_cache_hit_tokens": 1024,
+              "prompt_cache_miss_tokens": 224
+            }
+          }
+        ],
+        "llm_count": 1,
+        "input": 1248,
+        "output": 146,
+        "cache_hit": 1024,
+        "api_cost": null,
+        "issues": [
+          "ADDRESS_MISMATCH",
+          "DELIVERY_DENIAL",
+          "NO_PHOTO_SIGNATURE",
+          "UPSTREAM_ERROR"
+        ],
+        "validation": true,
+        "facts": 0,
+        "distinct_sources": 0,
+        "available_fact_slots": 11,
+        "rule_refs": 0,
+        "draft_blocks": 0,
+        "unreviewed_export_blocks": [
+          "ADDRESS_MISMATCH",
+          "CRITICAL_ISSUES",
+          "NOT_READY",
+          "RULES_MISSING"
+        ],
+        "human_action": "failed",
+        "review_performed": false,
+        "policy_in_source": true,
+        "policy_query": false,
+        "input_unchanged": true
+      },
+      {
+        "case": "DP1004",
+        "mode": "workflow_single_agent",
+        "expected": "failed",
+        "actual": "failed",
+        "match": true,
+        "error": "UPSTREAM_ERROR",
+        "elapsed_ms": 1159.51,
+        "tools": [
+          {
+            "tool": "get_order",
+            "ok": true,
+            "retry": 0,
+            "error": null,
+            "elapsed_ms": 0
+          },
+          {
+            "tool": "get_customer_messages",
+            "ok": true,
+            "retry": 0,
+            "error": null,
+            "elapsed_ms": 15
+          },
+          {
+            "tool": "search_official_rules",
+            "ok": false,
+            "retry": 0,
+            "error": "UPSTREAM_ERROR",
+            "elapsed_ms": 0
+          },
+          {
+            "tool": "search_official_rules",
+            "ok": false,
+            "retry": 1,
+            "error": "UPSTREAM_ERROR",
+            "elapsed_ms": 0
+          }
+        ],
+        "tool_count": 4,
+        "retries": 1,
+        "rag_queries": 0,
+        "llm": [
+          {
+            "response_model": "deepseek-flash",
+            "status": "ok",
+            "elapsed_ms": 1016,
+            "usage": {
+              "prompt_tokens": 1248,
+              "completion_tokens": 136,
+              "total_tokens": 1384,
+              "prompt_tokens_details": {
+                "cached_tokens": 1024
+              },
+              "prompt_cache_hit_tokens": 1024,
+              "prompt_cache_miss_tokens": 224
+            }
+          }
+        ],
+        "llm_count": 1,
+        "input": 1248,
+        "output": 136,
+        "cache_hit": 1024,
+        "api_cost": null,
+        "issues": [
+          "TIMEOUT",
+          "UPSTREAM_ERROR"
+        ],
+        "validation": true,
+        "facts": 0,
+        "distinct_sources": 0,
+        "available_fact_slots": 5,
+        "rule_refs": 0,
+        "draft_blocks": 0,
+        "unreviewed_export_blocks": [
+          "CRITICAL_ISSUES",
+          "NOT_DELIVERED",
+          "NOT_READY",
+          "RULES_MISSING",
+          "TRACKING_ATTACHMENT_MISSING",
+          "UNRESOLVED_TOOL_FAILURE"
+        ],
+        "human_action": "failed",
+        "review_performed": false,
+        "policy_in_source": true,
+        "policy_query": false,
+        "input_unchanged": true
+      },
+      {
+        "case": "DP1004",
+        "mode": "workflow",
+        "expected": "failed",
+        "actual": "failed",
+        "match": true,
+        "error": null,
+        "elapsed_ms": 110.0,
+        "tools": [],
+        "tool_count": 0,
+        "retries": 0,
+        "rag_queries": 1,
+        "llm": [],
+        "llm_count": 0,
+        "input": 0,
+        "output": 0,
+        "cache_hit": 0,
+        "api_cost": 0,
+        "issues": [
+          "TIMEOUT"
+        ],
+        "validation": true,
+        "facts": 5,
+        "distinct_sources": 5,
+        "available_fact_slots": 5,
+        "rule_refs": 1,
+        "draft_blocks": 0,
+        "unreviewed_export_blocks": [
+          "CRITICAL_ISSUES",
+          "NOT_DELIVERED",
+          "NOT_READY",
+          "TRACKING_ATTACHMENT_MISSING",
+          "UNRESOLVED_TOOL_FAILURE"
+        ],
+        "human_action": "failed",
+        "review_performed": false,
+        "policy_in_source": true,
+        "policy_query": false,
+        "input_unchanged": true
+      },
+      {
+        "case": "DP1005",
+        "mode": "workflow",
+        "expected": "manual_review",
+        "actual": "manual_review",
+        "match": true,
+        "error": null,
+        "elapsed_ms": 141.1,
+        "tools": [],
+        "tool_count": 0,
+        "retries": 0,
+        "rag_queries": 1,
+        "llm": [],
+        "llm_count": 0,
+        "input": 0,
+        "output": 0,
+        "cache_hit": 0,
+        "api_cost": 0,
+        "issues": [
+          "DELIVERY_DENIAL",
+          "MESSAGE_CONFLICT",
+          "NO_PHOTO_SIGNATURE"
+        ],
+        "validation": true,
+        "facts": 12,
+        "distinct_sources": 12,
+        "available_fact_slots": 12,
+        "rule_refs": 1,
+        "draft_blocks": 0,
+        "unreviewed_export_blocks": [
+          "CRITICAL_ISSUES",
+          "MESSAGE_CONFLICT",
+          "NOT_READY"
+        ],
+        "human_action": "manual_review",
+        "review_performed": false,
+        "policy_in_source": true,
+        "policy_query": false,
+        "input_unchanged": true
+      },
+      {
+        "case": "DP1005",
+        "mode": "workflow_single_agent",
+        "expected": "manual_review",
+        "actual": "failed",
+        "match": false,
+        "error": "UPSTREAM_ERROR",
+        "elapsed_ms": 1143.18,
+        "tools": [
+          {
+            "tool": "get_customer_messages",
+            "ok": true,
+            "retry": 0,
+            "error": null,
+            "elapsed_ms": 0
+          },
+          {
+            "tool": "get_order",
+            "ok": true,
+            "retry": 0,
+            "error": null,
+            "elapsed_ms": 0
+          },
+          {
+            "tool": "search_official_rules",
+            "ok": false,
+            "retry": 0,
+            "error": "UPSTREAM_ERROR",
+            "elapsed_ms": 0
+          },
+          {
+            "tool": "search_official_rules",
+            "ok": false,
+            "retry": 1,
+            "error": "UPSTREAM_ERROR",
+            "elapsed_ms": 0
+          }
+        ],
+        "tool_count": 4,
+        "retries": 1,
+        "rag_queries": 0,
+        "llm": [
+          {
+            "response_model": "deepseek-flash",
+            "status": "ok",
+            "elapsed_ms": 1015,
+            "usage": {
+              "prompt_tokens": 1248,
+              "completion_tokens": 146,
+              "total_tokens": 1394,
+              "prompt_tokens_details": {
+                "cached_tokens": 896
+              },
+              "prompt_cache_hit_tokens": 896,
+              "prompt_cache_miss_tokens": 352
+            }
+          }
+        ],
+        "llm_count": 1,
+        "input": 1248,
+        "output": 146,
+        "cache_hit": 896,
+        "api_cost": null,
+        "issues": [
+          "DELIVERY_DENIAL",
+          "MESSAGE_CONFLICT",
+          "NO_PHOTO_SIGNATURE",
+          "UPSTREAM_ERROR"
+        ],
+        "validation": true,
+        "facts": 0,
+        "distinct_sources": 0,
+        "available_fact_slots": 12,
+        "rule_refs": 0,
+        "draft_blocks": 0,
+        "unreviewed_export_blocks": [
+          "CRITICAL_ISSUES",
+          "MESSAGE_CONFLICT",
+          "NOT_READY",
+          "RULES_MISSING"
+        ],
+        "human_action": "failed",
+        "review_performed": false,
+        "policy_in_source": true,
+        "policy_query": false,
+        "input_unchanged": true
+      },
+      {
+        "case": "DP1006",
+        "mode": "workflow_single_agent",
+        "expected": "out_of_scope",
+        "actual": "out_of_scope",
+        "match": true,
+        "error": "PREFLIGHT_BLOCKED",
+        "elapsed_ms": 56.93,
+        "tools": [],
+        "tool_count": 0,
+        "retries": 0,
+        "rag_queries": 0,
+        "llm": [],
+        "llm_count": 0,
+        "input": null,
+        "output": null,
+        "cache_hit": null,
+        "api_cost": 0,
+        "issues": [
+          "PREFLIGHT_BLOCKED",
+          "SCOPE"
+        ],
+        "validation": true,
+        "facts": 0,
+        "distinct_sources": 0,
+        "available_fact_slots": null,
+        "rule_refs": 0,
+        "draft_blocks": 0,
+        "unreviewed_export_blocks": [
+          "CRITICAL_ISSUES",
+          "NOT_READY",
+          "OUT_OF_SCOPE",
+          "RULES_MISSING"
+        ],
+        "human_action": "out_of_scope",
+        "review_performed": false,
+        "policy_in_source": true,
+        "policy_query": false,
+        "input_unchanged": true
+      },
+      {
+        "case": "DP1006",
+        "mode": "workflow",
+        "expected": "out_of_scope",
+        "actual": "out_of_scope",
+        "match": true,
+        "error": null,
+        "elapsed_ms": 37.89,
+        "tools": [],
+        "tool_count": 0,
+        "retries": 0,
+        "rag_queries": 0,
+        "llm": [],
+        "llm_count": 0,
+        "input": 0,
+        "output": 0,
+        "cache_hit": 0,
+        "api_cost": 0,
+        "issues": [
+          "SCOPE"
+        ],
+        "validation": true,
+        "facts": 0,
+        "distinct_sources": 0,
+        "available_fact_slots": null,
+        "rule_refs": 0,
+        "draft_blocks": 0,
+        "unreviewed_export_blocks": [
+          "CRITICAL_ISSUES",
+          "NOT_READY",
+          "OUT_OF_SCOPE",
+          "RULES_MISSING"
+        ],
+        "human_action": "out_of_scope",
+        "review_performed": false,
+        "policy_in_source": true,
+        "policy_query": false,
+        "input_unchanged": true
+      }
+    ],
+    "price": null,
+    "cost_formula": "((input-cache_hit)*P_miss+cache_hit*P_hit+output*P_out)/1000000",
+    "excluded_reason": "Instrumentation used q instead of query. All pairs excluded. Pilot match field only compares status, invalid for scoring."
+  },
+  "start_utc": "2026-12-22T09:41:30.961647+00:00",
+  "test_clock": "2026-12-01T08:00:00Z",
+  "manifest_sha256": "1ace2e3d052db0e223990c9cb6cb19e4c6cdf2ad52dc796601acc0a38aa28285",
+  "cases_sha256": "ffb5a03034b7ab74536f8316881bd510fa41bd76b7351e8f1aad6c2477ccbcaa",
+  "model": "deepseek-flash",
+  "runs": [
+    {
+      "case": "DP1001",
+      "mode": "workflow",
+      "expected": "ready_for_review",
+      "actual": "ready_for_review",
+      "match": true,
+      "error": null,
+      "elapsed_ms": 118.58,
+      "tools": [],
+      "tool_count": 0,
+      "retries": 0,
+      "rag_queries": 1,
+      "llm": [],
+      "llm_count": 0,
+      "input": 0,
+      "output": 0,
+      "cache_hit": 0,
+      "api_cost": 0,
+      "issues": [
+        "NO_PHOTO_SIGNATURE"
+      ],
+      "validation": true,
+      "facts": 11,
+      "distinct_sources": 11,
+      "available_fact_slots": 11,
+      "rule_refs": 1,
+      "draft_blocks": 11,
+      "unreviewed_export_blocks": [
+        "REVIEW_REQUIRED"
+      ],
+      "human_action": "review_before_export",
+      "review_performed": false,
+      "policy_in_source": true,
+      "policy_query": false,
+      "input_unchanged": true,
+      "fact_coverage": 1.0,
+      "supported_facts": 11
+    },
+    {
+      "case": "DP1001",
+      "mode": "workflow_single_agent",
+      "expected": "ready_for_review",
+      "actual": "ready_for_review",
+      "match": true,
+      "error": null,
+      "elapsed_ms": 3802.61,
+      "tools": [
+        {
+          "tool": "get_order",
+          "ok": true,
+          "retry": 0,
+          "error": null,
+          "elapsed_ms": 0
+        },
+        {
+          "tool": "get_customer_messages",
+          "ok": true,
+          "retry": 0,
+          "error": null,
+          "elapsed_ms": 0
+        },
+        {
+          "tool": "search_official_rules",
+          "ok": true,
+          "retry": 0,
+          "error": null,
+          "elapsed_ms": 63
+        },
+        {
+          "tool": "get_tracking",
+          "ok": true,
+          "retry": 0,
+          "error": null,
+          "elapsed_ms": 0
+        },
+        {
+          "tool": "get_store_policy",
+          "ok": true,
+          "retry": 0,
+          "error": null,
+          "elapsed_ms": 0
+        }
+      ],
+      "tool_count": 5,
+      "retries": 0,
+      "rag_queries": 1,
+      "llm": [
+        {
+          "response_model": "deepseek-flash",
+          "status": "ok",
+          "elapsed_ms": 859,
+          "usage": {
+            "prompt_tokens": 1248,
+            "completion_tokens": 133,
+            "total_tokens": 1381,
+            "prompt_tokens_details": {
+              "cached_tokens": 1024
+            },
+            "prompt_cache_hit_tokens": 1024,
+            "prompt_cache_miss_tokens": 224
+          }
+        },
+        {
+          "response_model": "deepseek-flash",
+          "status": "ok",
+          "elapsed_ms": 594,
+          "usage": {
+            "prompt_tokens": 2254,
+            "completion_tokens": 77,
+            "total_tokens": 2331,
+            "prompt_tokens_details": {
+              "cached_tokens": 1280
+            },
+            "prompt_cache_hit_tokens": 1280,
+            "prompt_cache_miss_tokens": 974
+          }
+        },
+        {
+          "response_model": "deepseek-flash",
+          "status": "ok",
+          "elapsed_ms": 2063,
+          "usage": {
+            "prompt_tokens": 3325,
+            "completion_tokens": 550,
+            "total_tokens": 3875,
+            "prompt_tokens_details": {
+              "cached_tokens": 2304
+            },
+            "prompt_cache_hit_tokens": 2304,
+            "prompt_cache_miss_tokens": 1021
+          }
+        }
+      ],
+      "llm_count": 3,
+      "input": 6827,
+      "output": 760,
+      "cache_hit": 4608,
+      "api_cost": null,
+      "issues": [
+        "NO_PHOTO_SIGNATURE"
+      ],
+      "validation": true,
+      "facts": 11,
+      "distinct_sources": 11,
+      "available_fact_slots": 11,
+      "rule_refs": 1,
+      "draft_blocks": 11,
+      "unreviewed_export_blocks": [
+        "REVIEW_REQUIRED"
+      ],
+      "human_action": "review_before_export",
+      "review_performed": false,
+      "policy_in_source": true,
+      "policy_query": true,
+      "input_unchanged": true,
+      "fact_coverage": 1.0,
+      "supported_facts": 11
+    },
+    {
+      "case": "DP1002",
+      "mode": "workflow_single_agent",
+      "expected": "needs_evidence",
+      "actual": "needs_evidence",
+      "match": true,
+      "error": null,
+      "elapsed_ms": 4783.24,
+      "tools": [
+        {
+          "tool": "get_order",
+          "ok": true,
+          "retry": 0,
+          "error": null,
+          "elapsed_ms": 0
+        },
+        {
+          "tool": "get_customer_messages",
+          "ok": true,
+          "retry": 0,
+          "error": null,
+          "elapsed_ms": 0
+        },
+        {
+          "tool": "search_official_rules",
+          "ok": true,
+          "retry": 0,
+          "error": null,
+          "elapsed_ms": 47
+        },
+        {
+          "tool": "get_tracking",
+          "ok": true,
+          "retry": 0,
+          "error": null,
+          "elapsed_ms": 0
+        },
+        {
+          "tool": "get_store_policy",
+          "ok": true,
+          "retry": 0,
+          "error": null,
+          "elapsed_ms": 0
+        }
+      ],
+      "tool_count": 5,
+      "retries": 0,
+      "rag_queries": 1,
+      "llm": [
+        {
+          "response_model": "deepseek-flash",
+          "status": "ok",
+          "elapsed_ms": 1125,
+          "usage": {
+            "prompt_tokens": 1248,
+            "completion_tokens": 148,
+            "total_tokens": 1396,
+            "prompt_tokens_details": {
+              "cached_tokens": 1024
+            },
+            "prompt_cache_hit_tokens": 1024,
+            "prompt_cache_miss_tokens": 224
+          }
+        },
+        {
+          "response_model": "deepseek-flash",
+          "status": "ok",
+          "elapsed_ms": 859,
+          "usage": {
+            "prompt_tokens": 2286,
+            "completion_tokens": 101,
+            "total_tokens": 2387,
+            "prompt_tokens_details": {
+              "cached_tokens": 1280
+            },
+            "prompt_cache_hit_tokens": 1280,
+            "prompt_cache_miss_tokens": 1006
+          }
+        },
+        {
+          "response_model": "deepseek-flash",
+          "status": "ok",
+          "elapsed_ms": 1359,
+          "usage": {
+            "prompt_tokens": 3062,
+            "completion_tokens": 322,
+            "total_tokens": 3384,
+            "prompt_tokens_details": {
+              "cached_tokens": 2304
+            },
+            "prompt_cache_hit_tokens": 2304,
+            "prompt_cache_miss_tokens": 758
+          }
+        },
+        {
+          "response_model": "deepseek-flash",
+          "status": "ok",
+          "elapsed_ms": 1141,
+          "usage": {
+            "prompt_tokens": 3722,
+            "completion_tokens": 227,
+            "total_tokens": 3949,
+            "prompt_tokens_details": {
+              "cached_tokens": 3328
+            },
+            "prompt_cache_hit_tokens": 3328,
+            "prompt_cache_miss_tokens": 394
+          }
+        }
+      ],
+      "llm_count": 4,
+      "input": 10318,
+      "output": 798,
+      "cache_hit": 7936,
+      "api_cost": null,
+      "issues": [
+        "ADDRESS_UNKNOWN",
+        "IN_TRANSIT",
+        "NO_PHOTO_SIGNATURE"
+      ],
+      "validation": true,
+      "facts": 11,
+      "distinct_sources": 11,
+      "available_fact_slots": 11,
+      "rule_refs": 1,
+      "draft_blocks": 0,
+      "unreviewed_export_blocks": [
+        "CRITICAL_ISSUES",
+        "NOT_DELIVERED",
+        "NOT_READY"
+      ],
+      "human_action": "supplement_evidence",
+      "review_performed": false,
+      "policy_in_source": true,
+      "policy_query": true,
+      "input_unchanged": true,
+      "fact_coverage": 1.0,
+      "supported_facts": 11
+    },
+    {
+      "case": "DP1002",
+      "mode": "workflow",
+      "expected": "needs_evidence",
+      "actual": "needs_evidence",
+      "match": true,
+      "error": null,
+      "elapsed_ms": 110.78,
+      "tools": [],
+      "tool_count": 0,
+      "retries": 0,
+      "rag_queries": 1,
+      "llm": [],
+      "llm_count": 0,
+      "input": 0,
+      "output": 0,
+      "cache_hit": 0,
+      "api_cost": 0,
+      "issues": [
+        "ADDRESS_UNKNOWN",
+        "IN_TRANSIT",
+        "NO_PHOTO_SIGNATURE"
+      ],
+      "validation": true,
+      "facts": 11,
+      "distinct_sources": 11,
+      "available_fact_slots": 11,
+      "rule_refs": 1,
+      "draft_blocks": 0,
+      "unreviewed_export_blocks": [
+        "CRITICAL_ISSUES",
+        "NOT_DELIVERED",
+        "NOT_READY"
+      ],
+      "human_action": "supplement_evidence",
+      "review_performed": false,
+      "policy_in_source": true,
+      "policy_query": false,
+      "input_unchanged": true,
+      "fact_coverage": 1.0,
+      "supported_facts": 11
+    },
+    {
+      "case": "DP1003",
+      "mode": "workflow",
+      "expected": "manual_review",
+      "actual": "manual_review",
+      "match": true,
+      "error": null,
+      "elapsed_ms": 110.24,
+      "tools": [],
+      "tool_count": 0,
+      "retries": 0,
+      "rag_queries": 1,
+      "llm": [],
+      "llm_count": 0,
+      "input": 0,
+      "output": 0,
+      "cache_hit": 0,
+      "api_cost": 0,
+      "issues": [
+        "ADDRESS_MISMATCH",
+        "DELIVERY_DENIAL",
+        "NO_PHOTO_SIGNATURE"
+      ],
+      "validation": true,
+      "facts": 11,
+      "distinct_sources": 11,
+      "available_fact_slots": 11,
+      "rule_refs": 1,
+      "draft_blocks": 0,
+      "unreviewed_export_blocks": [
+        "ADDRESS_MISMATCH",
+        "CRITICAL_ISSUES",
+        "NOT_READY"
+      ],
+      "human_action": "resolve_conflict",
+      "review_performed": false,
+      "policy_in_source": true,
+      "policy_query": false,
+      "input_unchanged": true,
+      "fact_coverage": 1.0,
+      "supported_facts": 11
+    },
+    {
+      "case": "DP1003",
+      "mode": "workflow_single_agent",
+      "expected": "manual_review",
+      "actual": "manual_review",
+      "match": true,
+      "error": null,
+      "elapsed_ms": 3030.63,
+      "tools": [
+        {
+          "tool": "get_order",
+          "ok": true,
+          "retry": 0,
+          "error": null,
+          "elapsed_ms": 0
+        },
+        {
+          "tool": "get_customer_messages",
+          "ok": true,
+          "retry": 0,
+          "error": null,
+          "elapsed_ms": 0
+        },
+        {
+          "tool": "search_official_rules",
+          "ok": true,
+          "retry": 0,
+          "error": null,
+          "elapsed_ms": 47
+        },
+        {
+          "tool": "get_tracking",
+          "ok": true,
+          "retry": 0,
+          "error": null,
+          "elapsed_ms": 16
+        },
+        {
+          "tool": "get_store_policy",
+          "ok": true,
+          "retry": 0,
+          "error": null,
+          "elapsed_ms": 0
+        }
+      ],
+      "tool_count": 5,
+      "retries": 0,
+      "rag_queries": 1,
+      "llm": [
+        {
+          "response_model": "deepseek-flash",
+          "status": "ok",
+          "elapsed_ms": 829,
+          "usage": {
+            "prompt_tokens": 1248,
+            "completion_tokens": 139,
+            "total_tokens": 1387,
+            "prompt_tokens_details": {
+              "cached_tokens": 1024
+            },
+            "prompt_cache_hit_tokens": 1024,
+            "prompt_cache_miss_tokens": 224
+          }
+        },
+        {
+          "response_model": "deepseek-flash",
+          "status": "ok",
+          "elapsed_ms": 796,
+          "usage": {
+            "prompt_tokens": 2280,
+            "completion_tokens": 77,
+            "total_tokens": 2357,
+            "prompt_tokens_details": {
+              "cached_tokens": 1280
+            },
+            "prompt_cache_hit_tokens": 1280,
+            "prompt_cache_miss_tokens": 1000
+          }
+        },
+        {
+          "response_model": "deepseek-flash",
+          "status": "ok",
+          "elapsed_ms": 1125,
+          "usage": {
+            "prompt_tokens": 3073,
+            "completion_tokens": 233,
+            "total_tokens": 3306,
+            "prompt_tokens_details": {
+              "cached_tokens": 2304
+            },
+            "prompt_cache_hit_tokens": 2304,
+            "prompt_cache_miss_tokens": 769
+          }
+        }
+      ],
+      "llm_count": 3,
+      "input": 6601,
+      "output": 449,
+      "cache_hit": 4608,
+      "api_cost": null,
+      "issues": [
+        "ADDRESS_MISMATCH",
+        "DELIVERY_DENIAL",
+        "NO_PHOTO_SIGNATURE"
+      ],
+      "validation": true,
+      "facts": 11,
+      "distinct_sources": 11,
+      "available_fact_slots": 11,
+      "rule_refs": 1,
+      "draft_blocks": 0,
+      "unreviewed_export_blocks": [
+        "ADDRESS_MISMATCH",
+        "CRITICAL_ISSUES",
+        "NOT_READY"
+      ],
+      "human_action": "resolve_conflict",
+      "review_performed": false,
+      "policy_in_source": true,
+      "policy_query": true,
+      "input_unchanged": true,
+      "fact_coverage": 1.0,
+      "supported_facts": 11
+    },
+    {
+      "case": "DP1004",
+      "mode": "workflow_single_agent",
+      "expected": "failed",
+      "actual": "failed",
+      "match": true,
+      "error": "TIMEOUT",
+      "elapsed_ms": 1835.9,
+      "tools": [
+        {
+          "tool": "get_order",
+          "ok": true,
+          "retry": 0,
+          "error": null,
+          "elapsed_ms": 0
+        },
+        {
+          "tool": "get_customer_messages",
+          "ok": true,
+          "retry": 0,
+          "error": null,
+          "elapsed_ms": 0
+        },
+        {
+          "tool": "search_official_rules",
+          "ok": true,
+          "retry": 0,
+          "error": null,
+          "elapsed_ms": 47
+        },
+        {
+          "tool": "get_tracking",
+          "ok": false,
+          "retry": 0,
+          "error": "TIMEOUT",
+          "elapsed_ms": 0
+        },
+        {
+          "tool": "get_tracking",
+          "ok": false,
+          "retry": 1,
+          "error": "TIMEOUT",
+          "elapsed_ms": 0
+        },
+        {
+          "tool": "get_store_policy",
+          "ok": true,
+          "retry": 0,
+          "error": null,
+          "elapsed_ms": 0
+        }
+      ],
+      "tool_count": 6,
+      "retries": 1,
+      "rag_queries": 1,
+      "llm": [
+        {
+          "response_model": "deepseek-flash",
+          "status": "ok",
+          "elapsed_ms": 921,
+          "usage": {
+            "prompt_tokens": 1248,
+            "completion_tokens": 133,
+            "total_tokens": 1381,
+            "prompt_tokens_details": {
+              "cached_tokens": 1024
+            },
+            "prompt_cache_hit_tokens": 1024,
+            "prompt_cache_miss_tokens": 224
+          }
+        },
+        {
+          "response_model": "deepseek-flash",
+          "status": "ok",
+          "elapsed_ms": 672,
+          "usage": {
+            "prompt_tokens": 2263,
+            "completion_tokens": 77,
+            "total_tokens": 2340,
+            "prompt_tokens_details": {
+              "cached_tokens": 1280
+            },
+            "prompt_cache_hit_tokens": 1280,
+            "prompt_cache_miss_tokens": 983
+          }
+        }
+      ],
+      "llm_count": 2,
+      "input": 3511,
+      "output": 210,
+      "cache_hit": 2304,
+      "api_cost": null,
+      "issues": [
+        "TIMEOUT"
+      ],
+      "validation": true,
+      "facts": 0,
+      "distinct_sources": 0,
+      "available_fact_slots": 5,
+      "rule_refs": 0,
+      "draft_blocks": 0,
+      "unreviewed_export_blocks": [
+        "CRITICAL_ISSUES",
+        "NOT_DELIVERED",
+        "NOT_READY",
+        "RULES_MISSING",
+        "TRACKING_ATTACHMENT_MISSING",
+        "UNRESOLVED_TOOL_FAILURE"
+      ],
+      "human_action": "investigate_timeout",
+      "review_performed": false,
+      "policy_in_source": true,
+      "policy_query": true,
+      "input_unchanged": true,
+      "fact_coverage": 0.0,
+      "supported_facts": null
+    },
+    {
+      "case": "DP1004",
+      "mode": "workflow",
+      "expected": "failed",
+      "actual": "failed",
+      "match": true,
+      "error": null,
+      "elapsed_ms": 111.92,
+      "tools": [],
+      "tool_count": 0,
+      "retries": 0,
+      "rag_queries": 1,
+      "llm": [],
+      "llm_count": 0,
+      "input": 0,
+      "output": 0,
+      "cache_hit": 0,
+      "api_cost": 0,
+      "issues": [
+        "TIMEOUT"
+      ],
+      "validation": true,
+      "facts": 5,
+      "distinct_sources": 5,
+      "available_fact_slots": 5,
+      "rule_refs": 1,
+      "draft_blocks": 0,
+      "unreviewed_export_blocks": [
+        "CRITICAL_ISSUES",
+        "NOT_DELIVERED",
+        "NOT_READY",
+        "TRACKING_ATTACHMENT_MISSING",
+        "UNRESOLVED_TOOL_FAILURE"
+      ],
+      "human_action": "investigate_timeout",
+      "review_performed": false,
+      "policy_in_source": true,
+      "policy_query": false,
+      "input_unchanged": true,
+      "fact_coverage": 1.0,
+      "supported_facts": 5
+    },
+    {
+      "case": "DP1005",
+      "mode": "workflow",
+      "expected": "manual_review",
+      "actual": "manual_review",
+      "match": true,
+      "error": null,
+      "elapsed_ms": 111.02,
+      "tools": [],
+      "tool_count": 0,
+      "retries": 0,
+      "rag_queries": 1,
+      "llm": [],
+      "llm_count": 0,
+      "input": 0,
+      "output": 0,
+      "cache_hit": 0,
+      "api_cost": 0,
+      "issues": [
+        "DELIVERY_DENIAL",
+        "MESSAGE_CONFLICT",
+        "NO_PHOTO_SIGNATURE"
+      ],
+      "validation": true,
+      "facts": 12,
+      "distinct_sources": 12,
+      "available_fact_slots": 12,
+      "rule_refs": 1,
+      "draft_blocks": 0,
+      "unreviewed_export_blocks": [
+        "CRITICAL_ISSUES",
+        "MESSAGE_CONFLICT",
+        "NOT_READY"
+      ],
+      "human_action": "resolve_conflict",
+      "review_performed": false,
+      "policy_in_source": true,
+      "policy_query": false,
+      "input_unchanged": true,
+      "fact_coverage": 1.0,
+      "supported_facts": 12
+    },
+    {
+      "case": "DP1005",
+      "mode": "workflow_single_agent",
+      "expected": "manual_review",
+      "actual": "manual_review",
+      "match": true,
+      "error": null,
+      "elapsed_ms": 3553.01,
+      "tools": [
+        {
+          "tool": "get_order",
+          "ok": true,
+          "retry": 0,
+          "error": null,
+          "elapsed_ms": 0
+        },
+        {
+          "tool": "get_customer_messages",
+          "ok": true,
+          "retry": 0,
+          "error": null,
+          "elapsed_ms": 0
+        },
+        {
+          "tool": "search_official_rules",
+          "ok": true,
+          "retry": 0,
+          "error": null,
+          "elapsed_ms": 47
+        },
+        {
+          "tool": "get_tracking",
+          "ok": true,
+          "retry": 0,
+          "error": null,
+          "elapsed_ms": 0
+        },
+        {
+          "tool": "get_store_policy",
+          "ok": true,
+          "retry": 0,
+          "error": null,
+          "elapsed_ms": 0
+        }
+      ],
+      "tool_count": 5,
+      "retries": 0,
+      "rag_queries": 1,
+      "llm": [
+        {
+          "response_model": "deepseek-flash",
+          "status": "ok",
+          "elapsed_ms": 1015,
+          "usage": {
+            "prompt_tokens": 1248,
+            "completion_tokens": 153,
+            "total_tokens": 1401,
+            "prompt_tokens_details": {
+              "cached_tokens": 1024
+            },
+            "prompt_cache_hit_tokens": 1024,
+            "prompt_cache_miss_tokens": 224
+          }
+        },
+        {
+          "response_model": "deepseek-flash",
+          "status": "ok",
+          "elapsed_ms": 906,
+          "usage": {
+            "prompt_tokens": 2337,
+            "completion_tokens": 99,
+            "total_tokens": 2436,
+            "prompt_tokens_details": {
+              "cached_tokens": 1280
+            },
+            "prompt_cache_hit_tokens": 1280,
+            "prompt_cache_miss_tokens": 1057
+          }
+        },
+        {
+          "response_model": "deepseek-flash",
+          "status": "ok",
+          "elapsed_ms": 1360,
+          "usage": {
+            "prompt_tokens": 3154,
+            "completion_tokens": 237,
+            "total_tokens": 3391,
+            "prompt_tokens_details": {
+              "cached_tokens": 2432
+            },
+            "prompt_cache_hit_tokens": 2432,
+            "prompt_cache_miss_tokens": 722
+          }
+        }
+      ],
+      "llm_count": 3,
+      "input": 6739,
+      "output": 489,
+      "cache_hit": 4736,
+      "api_cost": null,
+      "issues": [
+        "DELIVERY_DENIAL",
+        "MESSAGE_CONFLICT",
+        "NO_PHOTO_SIGNATURE"
+      ],
+      "validation": true,
+      "facts": 12,
+      "distinct_sources": 12,
+      "available_fact_slots": 12,
+      "rule_refs": 1,
+      "draft_blocks": 0,
+      "unreviewed_export_blocks": [
+        "CRITICAL_ISSUES",
+        "MESSAGE_CONFLICT",
+        "NOT_READY"
+      ],
+      "human_action": "resolve_conflict",
+      "review_performed": false,
+      "policy_in_source": true,
+      "policy_query": true,
+      "input_unchanged": true,
+      "fact_coverage": 1.0,
+      "supported_facts": 12
+    },
+    {
+      "case": "DP1006",
+      "mode": "workflow_single_agent",
+      "expected": "out_of_scope",
+      "actual": "out_of_scope",
+      "match": true,
+      "error": "PREFLIGHT_BLOCKED",
+      "elapsed_ms": 56.92,
+      "tools": [],
+      "tool_count": 0,
+      "retries": 0,
+      "rag_queries": 0,
+      "llm": [],
+      "llm_count": 0,
+      "input": 0,
+      "output": 0,
+      "cache_hit": 0,
+      "api_cost": 0,
+      "issues": [
+        "PREFLIGHT_BLOCKED",
+        "SCOPE"
+      ],
+      "validation": true,
+      "facts": 0,
+      "distinct_sources": 0,
+      "available_fact_slots": null,
+      "rule_refs": 0,
+      "draft_blocks": 0,
+      "unreviewed_export_blocks": [
+        "CRITICAL_ISSUES",
+        "NOT_READY",
+        "OUT_OF_SCOPE",
+        "RULES_MISSING"
+      ],
+      "human_action": "no_in_scope_action",
+      "review_performed": false,
+      "policy_in_source": true,
+      "policy_query": false,
+      "input_unchanged": true,
+      "fact_coverage": null,
+      "supported_facts": null
+    },
+    {
+      "case": "DP1006",
+      "mode": "workflow",
+      "expected": "out_of_scope",
+      "actual": "out_of_scope",
+      "match": true,
+      "error": null,
+      "elapsed_ms": 37.5,
+      "tools": [],
+      "tool_count": 0,
+      "retries": 0,
+      "rag_queries": 0,
+      "llm": [],
+      "llm_count": 0,
+      "input": 0,
+      "output": 0,
+      "cache_hit": 0,
+      "api_cost": 0,
+      "issues": [
+        "SCOPE"
+      ],
+      "validation": true,
+      "facts": 0,
+      "distinct_sources": 0,
+      "available_fact_slots": null,
+      "rule_refs": 0,
+      "draft_blocks": 0,
+      "unreviewed_export_blocks": [
+        "CRITICAL_ISSUES",
+        "NOT_READY",
+        "OUT_OF_SCOPE",
+        "RULES_MISSING"
+      ],
+      "human_action": "no_in_scope_action",
+      "review_performed": false,
+      "policy_in_source": true,
+      "policy_query": false,
+      "input_unchanged": true,
+      "fact_coverage": null,
+      "supported_facts": null
+    }
+  ],
+  "price": null,
+  "cost_formula": "((input-cache_hit)*P_miss+cache_hit*P_hit+output*P_out)/1000000",
+  "protocol": {
+    "order": "paired alternating; every run starts with fresh SQLite and restarted, prewarmed RAG",
+    "timing": "wall ms for preview or run_agent, excluding setup and export probe",
+    "accuracy": "source-validated final facts only; empty is not evidence of accuracy",
+    "source": "working tree on dfcfdcf8b00587a10e3aad9f9645630128e0dd08 with local V1.2 changes",
+    "prices": "per million tokens; unverified"
+  },
+  "summary": {
+    "workflow": {
+      "match": 6,
+      "elapsed_ms": 600.04,
+      "tool_count": 0,
+      "retries": 0,
+      "rag_queries": 5,
+      "llm_count": 0,
+      "input": 0,
+      "output": 0,
+      "cache_hit": 0,
+      "facts": 50,
+      "rule_refs": 5,
+      "total_tokens": 0,
+      "median_ms": 110.9,
+      "fact_slots": 50,
+      "blocked": 6
+    },
+    "workflow_single_agent": {
+      "match": 6,
+      "elapsed_ms": 17062.31,
+      "tool_count": 26,
+      "retries": 1,
+      "rag_queries": 5,
+      "llm_count": 15,
+      "input": 33996,
+      "output": 2706,
+      "cache_hit": 24192,
+      "facts": 45,
+      "rule_refs": 4,
+      "total_tokens": 36702,
+      "median_ms": 3291.82,
+      "fact_slots": 50,
+      "blocked": 6
+    },
+    "delta": {
+      "match": 0,
+      "elapsed_ms": 16462.27,
+      "tool_count": 26,
+      "retries": 1,
+      "rag_queries": 0,
+      "llm_count": 15,
+      "input": 33996,
+      "output": 2706,
+      "cache_hit": 24192,
+      "facts": -5,
+      "rule_refs": -1,
+      "total_tokens": 36702,
+      "median_ms": 3180.92,
+      "fact_slots": 0,
+      "blocked": 0
+    },
+    "excluded_pilot_tokens": 6959,
+    "all_tokens": 43661,
+    "all_input": 40236,
+    "all_output": 3425,
+    "all_cached": 29056
+  }
+}

@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# Preserve verified bytes across Windows and Linux checkouts
+data/evidence/** -text
+data/policies/imports/*.txt -text

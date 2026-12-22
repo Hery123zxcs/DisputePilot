@@ -142,7 +142,7 @@ def workbench(items):
         st.write('**当前服务进程读取 API Key：** '+('成功（密钥内容不显示）' if config['api_key_loaded'] else '未读取'))
         st.caption('配置来源：'+config['key_source']+' · 配置模型：'+(config['model'] or '未配置')+' · 读取成功不代表 API 鉴权已验证')
         mode=st.radio('执行架构',['固定 Workflow','Single Agent'],horizontal=True); st.caption('Multi-Agent · 尚未实现，不可选择。')
-        st.write('固定 Workflow 不调用模型。' if mode=='固定 Workflow' else '真实 DeepSeek API；失败会明确报错，不切换模拟结果。')
+        st.write('固定 Workflow 不调用模型。' if mode=='固定 Workflow' else 'Workflow + Single Agent · 案件预检 → 自主取证 → 证据校验 → 人工审核')
         configured=config['api_key_loaded'] and bool(config['model'])
         start=st.button('启动分析任务',type='primary',disabled=expired(item) or (mode=='Single Agent' and not configured))
     panel=st.empty()
@@ -151,10 +151,10 @@ def workbench(items):
             notice=st.empty(); events=[]
             def event(e):
                 events.append(e)
-                notice.info('正在执行：'+{'decision':'LLM 请求','llm_end':'接收模型响应','tool_start':'调用工具','tool_end':'接收工具结果','validation':'验证报告','action':'进入下一步'}.get(e['kind'],e['kind']))
+                notice.info('正在执行：'+{'decision':'Agent · LLM 请求','llm_end':'Agent · 接收模型响应','tool_start':'Agent · 调用工具','tool_end':'Agent · 接收工具结果','validation':'Workflow · 证据校验','action':'进入下一步'}.get(e['kind'],e['kind']))
                 with panel.container(): render_timeline(events)
             try:
-                warmup()
+                if mode=='固定 Workflow': warmup()
                 if mode=='Single Agent': state,a,hits,payload=run_agent(item,DeepSeekClient(),search,on_event=event)
                 else:
                     began=stamp(); timer=time.monotonic(); recorder=Recorder(); recorder.add({'kind':'workflow_start'})

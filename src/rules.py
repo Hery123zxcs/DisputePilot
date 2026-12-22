@@ -22,7 +22,7 @@ def appeal_gate(item,analysis,rules,now=None):
             a=o.get('shipping_address',{}); b=t.get('delivery_address') or {}
             if key not in a or key not in b: errors.append('ADDRESS_UNKNOWN'); break
             if str(a[key]).strip().casefold()!=str(b[key]).strip().casefold(): errors.append('ADDRESS_MISMATCH'); break
-    texts=[m['body'].lower() for m in item.get('messages',[])]
+    texts=[m['body'].lower() for m in item.get('messages') or []]
     if any('i received' in s for s in texts) and any('not received' in s for s in texts): errors.append('MESSAGE_CONFLICT')
     if item.get('faults'): errors.append('UNRESOLVED_TOOL_FAILURE')
     try:

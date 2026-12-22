@@ -1,0 +1,21 @@
+flowchart TB
+  UI[Streamlit · app.py / ui.py] --> W[workflow.preview]
+  UI --> A[agent.run_agent · 预检]
+  A --> L[orchestrator.collect]
+  L <-->|工具选择与返回| M[DeepSeek · deepseek-flash]
+  L --> X[tools.Executor · 白名单与参数校验]
+  W --> D[本地模拟案件与原始附件]
+  X --> D
+  W & X --> R[rag_service · 独立检索进程]
+  R --> K[Chroma / ONNX / Shopify 快照]
+  L -->|已取得证据| V[复用 preview 与 validate_analysis]
+  W --> V
+  V --> G[rules / exporter · 审核指纹与导出复核]
+  G --> Z[ZIP 与 SHA-256 清单]
+  UI -.任务与审核状态.-> S[(SQLite)]
+  A -.执行轨迹.-> S
+  class UI,L,V main
+  class G,Z safe
+  classDef main fill:#163b6c,color:#fff,stroke:#163b6c
+  classDef safe fill:#e1f5ef,color:#075749,stroke:#439982
+  classDef warn fill:#fff3de,color:#813e08,stroke:#cc8d36

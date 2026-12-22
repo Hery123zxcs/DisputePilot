@@ -8,6 +8,20 @@ from .rag import IndexUnavailable
 CONTRACTS = json.loads((ROOT / 'contracts/tools.json').read_text(encoding='utf-8'))
 SCHEMAS = {t['function']['name']: t['function']['parameters'] for t in CONTRACTS}
 
+def required_tools(item):
+    required={'get_order','get_tracking','search_official_rules'}
+    if item.get('messages'): required.add('get_customer_messages')
+    return required
+
+def evidence_status(item,results):
+    states={name:'not_queried' for name in SCHEMAS}
+    if not item['order'].get('store_policy_version'): states['get_store_policy']='not_applicable'
+    for event in results:
+        r=event['result']
+        data=r.get('data') or {}
+        states[event['tool']]=('empty' if not data.get('records',data) else 'available') if r['ok'] else ('missing' if r['error']['code']=='NOT_FOUND' else 'failed')
+    return states
+
 class Executor:
     def __init__(self, item, run_id, search=None):
         self.item, self.run_id, self.search = item, run_id, search

@@ -51,8 +51,7 @@
 当前预览使用 8503 端口，避免覆盖已有 8501 服务。以后在工作区根目录启动默认端口：
 
 ```powershell
-cd "C:\Users\86182\Documents\Codex\2026-12-01\disputepilot-readme-md-docs-03-prd"
-& ".\work\v11venv\Scripts\python.exe" ".\outputs\DisputePilot\run_app.py"
+python run_app.py
 ```
 
 默认地址 http://127.0.0.1:8501 。端口已占用时先关闭旧服务，或在启动前设置 `$env:DISPUTEPILOT_PORT="8504"` 选择空闲端口。需要正常案件演示时在侧栏切换 Demo，无需设置全局测试时间。

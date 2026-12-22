@@ -29,6 +29,7 @@ def structured(data):
     else: st.text(value(data))
 
 def render_timeline(events):
+    LABELS.update(preflight='Workflow 预检',workflow_check='Workflow 证据检查')
     if not events: st.info('没有可显示的执行事件。旧任务缺失的调用过程不会补写。'); return
     rows=[]
     for i,e in enumerate(events):
@@ -66,7 +67,20 @@ def render_execution(task,is_current=False):
     st.write('**记录类型：** '+('本会话本次执行' if is_current else '历史执行记录')+' · '+source_of(task))
     st.caption('任务编号：'+task['task_id'])
     architecture=ex.get('architecture') or task.get('mode')
-    st.write('**实际执行架构：** '+{'single_agent':'Single Agent','workflow':'固定 Workflow'}.get(architecture,'未记录'))
+    st.write('**实际执行架构：** '+{'single_agent':'Single Agent','workflow':'固定 Workflow','workflow_single_agent':'Workflow + Single Agent'}.get(architecture,'未记录'))
+    flow=p.get('workflow')
+    if flow:
+        stages={'preflight':'Workflow 预检','evidence_collection':'Agent 取证','evidence_validation':'Workflow 证据校验','human_review':'人工审核','exported':'已导出'}
+        st.write('当前阶段 · '+stages.get(flow['stage'],flow['stage']))
+        names={'scope':'争议类型','physical':'实物商品','ownership':'订单归属','deadline':'截止时间','refund':'退款状态'}
+        st.caption(' · '.join(names.get(k,k)+(' ✓' if v else ' 未通过') for k,v in flow['required_checks'].items()))
+        st.write('证据缺口 · '+('、'.join(flow['missing_evidence']) or '未记录缺口'))
+        labels={'not_applicable':'不适用','not_queried':'未查询','missing':'缺失','empty':'查询为空','failed':'失败','available':'已取得'}
+        st.caption(' · '.join(name+' '+labels.get(v,v) for name,v in flow.get('tool_status',{}).items()))
+        st.write('冲突提醒 · '+('、'.join(flow['conflicting_evidence']) or '未记录冲突'))
+        st.caption('人工审核必需 · '+('已审核' if task['status'] in ('reviewed','exported') else '未审核，禁止导出申诉包'))
+        for t in p.get('telemetry',{}).get('tools',[]):
+            if t.get('retry'): st.caption(f"重试 {t['retry']} · {t['tool']} · "+('成功' if t['ok'] else '失败'))
     st.write('**任务状态：** '+task['status'])
     metrics=p.get('telemetry',{})
     llms=metrics.get('llm_requests') or [e.get('metrics',{}) for e in ledger if e['kind']=='llm_end']

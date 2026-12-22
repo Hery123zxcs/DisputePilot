@@ -1,0 +1,15 @@
+flowchart LR
+  A[商户运营] --> B[案件管理与概览]
+  B --> C[Agent 工作台]
+  C --> D[固定 Workflow]
+  C --> E[Workflow + Single Agent]
+  D & E --> F[证据报告与缺口]
+  F --> G[人工复核]
+  G --> H[下载申诉包]
+  I[规则知识库] --> F
+  C -.执行记录.-> J[评测分析]
+  class C,F main
+  class G,H safe
+  classDef main fill:#163b6c,color:#fff,stroke:#163b6c
+  classDef safe fill:#e1f5ef,color:#075749,stroke:#439982
+  classDef warn fill:#fff3de,color:#813e08,stroke:#cc8d36

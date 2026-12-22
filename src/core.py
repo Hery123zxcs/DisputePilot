@@ -16,7 +16,7 @@ def db():
     c=sqlite3.connect(database_path(ROOT),factory=ClosingConnection)
     c.execute('CREATE TABLE IF NOT EXISTS runs (id TEXT PRIMARY KEY, case_id TEXT, status TEXT, analysis TEXT)')
     return c
-def analyze(item, now=None, task_id=None):
+def analyze(item, now=None, task_id=None,persist=True):
     from .clock import now as current_time
     now=now or current_time()
     c,o,t=item['case'],item['order'],item['tracking']
@@ -27,7 +27,9 @@ def analyze(item, now=None, task_id=None):
         state='out_of_scope'; issue('SCOPE','critical','不支持此案件范围')
     else:
         issue('INDEX_UNAVAILABLE','critical','官方规则索引尚未建立；禁止生成申诉正文')
-        if not c.get('deadline_at') or datetime.datetime.fromisoformat(c['deadline_at'].replace('Z','+00:00'))<=now:
+        try: valid_deadline=datetime.datetime.fromisoformat(c['deadline_at'].replace('Z','+00:00'))>now
+        except (KeyError,TypeError,ValueError,AttributeError): valid_deadline=False
+        if not valid_deadline:
             state='manual_review'; issue('DEADLINE','critical','截止时间缺失或已过期')
         if o.get('refund_amount_minor')!=0:
             state='manual_review'; issue('REFUND','critical','退款金额非零或未知')
@@ -42,8 +44,8 @@ def analyze(item, now=None, task_id=None):
                 state='manual_review'; issue('ADDRESS_MISMATCH','critical','订单与投递地址冲突')
             if not t.get('photo_available') and not t.get('signature_available'): issue('NO_PHOTO_SIGNATURE','major','无签名或投递照片')
         if item['faults'].get('get_tracking'):
-            state='failed'; issue('TIMEOUT','critical','模拟物流持续超时；尚未实现真实工具重试')
-        texts=[m['body'].lower() for m in item['messages']]
+            state='failed'; issue('TIMEOUT','critical','模拟物流服务超时，重试情况见执行记录')
+        texts=[m['body'].lower() for m in item.get('messages') or []]
         policy=item.get('store_policy')
         if not policy or policy.get('version')!=o.get('store_policy_version'):
             issue('PURCHASE_POLICY_MISSING','major','购买时关联政策缺失；不能声称买家已同意政策')
@@ -56,6 +58,7 @@ def analyze(item, now=None, task_id=None):
     a=dict(schema_version='1.0',case_id=c['case_id'],run_id=task_id or uuid.uuid4().hex,simulated=True,disposition=state if state in ['manual_review','out_of_scope'] else 'needs_evidence',summary_zh='本地确定性诊断；非真实 Agent 分析',facts=[],issues=issues,rule_references=[],response_blocks=[])
     import jsonschema
     jsonschema.validate(a,json.loads((ROOT/'contracts/analysis.schema.json').read_text(encoding='utf-8')))
+    if not persist: return state,a
     with db() as conn: conn.execute('INSERT OR REPLACE INTO runs VALUES (?,?,?,?)',(a['run_id'],c['case_id'],state,json.dumps(a,ensure_ascii=False)))
     from .tasks import save
     save(a['run_id'],c['case_id'],state)

@@ -31,8 +31,24 @@ def save_edited_order(item,analysis,body,rules):
     save(result['run_id'],result['case_id'],'ready_for_review',payload=payload)
     return result
 
-def preview(item,search,task_id=None):
-    state,a=analyze(item,task_id=task_id)
+def preflight(item,run_id):
+    from datetime import datetime
+    from .clock import now
+    c,o=item['case'],item['order']
+    try:
+        valid=datetime.fromisoformat(c['deadline_at'].replace('Z','+00:00'))>now()
+    except (KeyError,ValueError,AttributeError,TypeError):
+        valid=False
+    checks=dict(scope=c.get('reason')=='product_not_received',physical=c.get('product_type')=='physical',
+        ownership=bool(c.get('case_id') and all(c.get(k) and c[k]==o.get(k) for k in ('merchant_id','order_id'))),
+        deadline=valid,refund=type(o.get('refund_amount_minor')) is int and o['refund_amount_minor']==0)
+    blocked='out_of_scope' if not checks['scope'] or not checks['physical'] else ('manual_review' if not all(checks.values()) else None)
+    return dict(case_id=c['case_id'],run_id=run_id,architecture='workflow_single_agent',stage='preflight',
+        required_checks=checks,completed_tools=[],missing_evidence=[],conflicting_evidence=[],
+        agent_status='skipped' if blocked else 'pending',final_status=blocked or 'pending',human_review_required=True)
+
+def preview(item,search,task_id=None,persist=True):
+    state,a=analyze(item,task_id=task_id,persist=persist)
     if state=='out_of_scope': return state,a,[]
     try:
         hits=search('physical product not received delivery evidence',item['case']['payment_platform'])
@@ -69,6 +85,7 @@ def preview(item,search,task_id=None):
         state='ready_for_review'
     a['summary_zh']='基于已核验事实的英文工作草稿；采用受控模板，不包含银行结果预测。'
     validate_analysis(a,item,a['run_id'],hits)
+    if not persist: return state,a,hits
     with db() as conn:
         conn.execute('UPDATE runs SET status=?,analysis=? WHERE id=?',(state,json.dumps(a,ensure_ascii=False),a['run_id']))
     from .tasks import save
