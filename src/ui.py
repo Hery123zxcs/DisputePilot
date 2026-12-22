@@ -22,9 +22,8 @@ RECOMMEND={'contest':'建议准备抗辩材料','accept_dispute':'建议接受�
 NAMES={'DP1001':'签收确认 · 标准案件','DP1002':'运输途中 · 等待签收','DP1003':'投递地址 · 信息不一致','DP1004':'物流查询 · 服务异常','DP1005':'客户沟通 · 陈述冲突','DP1006':'数字商品 · 范围外案件'}
 
 CSS='''<style>
-:root {--navy:#142d50;--line:#e8edf3;}
-.stApp {background:#fff;color:#24364b;font-family:Inter,"Segoe UI","Microsoft YaHei",sans-serif;}
-[data-testid="stSidebar"] {background:#f7f9fc;border-right:1px solid var(--line);min-width:236px;max-width:236px;}
+.stApp {background:#fff;color:#17365D;font-family:Inter,"Segoe UI","Microsoft YaHei",sans-serif;}
+[data-testid="stSidebar"] {background:var(--surface);color:var(--navy);border-right:1px solid var(--line);min-width:236px;max-width:236px;}
 [data-testid="stSidebar"]>div:first-child {padding-top:1.5rem;}
 .block-container {max-width:1600px;padding:2rem 3rem 4rem;}
 header[data-testid="stHeader"] {background:transparent;}
@@ -33,27 +32,27 @@ h1 {font-size:30px!important;font-weight:650!important;letter-spacing:-.8px;padd
 h2 {font-size:21px!important;font-weight:600!important;}
 h3 {font-size:17px!important;font-weight:600!important;}
 p,li,label {font-size:14px;line-height:1.65;}
-div[data-testid="stMetric"] {border:1px solid var(--line);border-radius:12px;padding:19px 22px;background:#fff;min-height:112px;}
+div[data-testid="stMetric"] {border:1px solid var(--line);border-radius:12px;padding:19px 22px;background:var(--surface);min-height:112px;}
 div[data-testid="stMetricValue"] {font-size:28px;font-weight:600;color:var(--navy);}
-.stButton>button,.stDownloadButton>button {border-radius:7px;min-height:39px;font-size:13px;font-weight:550;border-color:#dce3ec;box-shadow:none;}
-button[kind="primary"] {background:#163b6c;color:white;border:1px solid #163b6c;}
-.brand {font-size:21px;font-weight:750;color:#17355b;letter-spacing:-.6px;margin:0 0 3px;}
-.brand span {background:#17355b;color:#fff;padding:4px 8px;border-radius:7px;margin-right:7px;font-size:17px;}
-.eyebrow {font-size:11px;letter-spacing:1.8px;color:#8995a7;margin:25px 0 10px;}
-.topline {display:flex;justify-content:space-between;color:#8793a5;font-size:12px;border-bottom:1px solid #e8edf3;padding-bottom:16px;margin-bottom:26px;}
-.pill {display:inline-block;padding:3px 9px;border-radius:5px;background:#eef3fa;color:#315783;font-size:12px;}
-.hero {background:#f5f8fc;border:1px solid #e6edf5;border-radius:12px;padding:24px 28px;margin:20px 0 26px;}
-.hero-title {font-size:18px;font-weight:600;color:#17355b;margin-bottom:6px;}
-.hero p {color:#697b92;margin:0;}
+.stButton>button,.stDownloadButton>button {border-radius:7px;min-height:39px;font-size:13px;font-weight:550;border-color:#DCE3EC;box-shadow:none;}
+button[kind="primary"] {background:#17365D;color:white;border:1px solid #17365D;}
+.brand {font-size:21px;font-weight:750;color:#17365D;letter-spacing:-.6px;margin:0 0 3px;}
+.brand span {background:#17365D;color:#fff;padding:4px 8px;border-radius:7px;margin-right:7px;font-size:17px;}
+.eyebrow {font-size:11px;letter-spacing:1.8px;color:var(--muted);margin:25px 0 10px;}
+.topline {display:flex;justify-content:space-between;color:var(--muted);font-size:12px;border-bottom:1px solid #DCE3EC;padding-bottom:16px;margin-bottom:26px;}
+.pill {display:inline-block;padding:3px 9px;border-radius:5px;background:#eef3fa;color:#17365D;font-size:12px;}
+.hero {background:var(--surface);border:1px solid #DCE3EC;border-radius:12px;padding:24px 28px;margin:20px 0 26px;}
+.hero-title {font-size:18px;font-weight:600;color:#17365D;margin-bottom:6px;}
+.hero p {color:var(--muted);margin:0;}
 [data-testid="stSidebar"] [role="radiogroup"] {gap:6px;}
 [data-testid="stSidebar"] [role="radiogroup"] label {padding:8px 10px;border-radius:7px;width:100%;}
-[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {background:#e8eef7;color:#173b69;}
-[data-testid="stDataFrame"] {border:1px solid #e8edf3;border-radius:9px;}
+[data-testid="stDataFrame"] {border:1px solid #DCE3EC;border-radius:9px;}
 .stTextArea textarea {font-size:14px;line-height:1.8;}
-.footer-note {border-top:1px solid #e8edf3;padding-top:16px;margin-top:40px;color:#8b97a7;font-size:12px;}
+.footer-note {border-top:1px solid #DCE3EC;padding-top:16px;margin-top:40px;color:var(--muted);font-size:12px;}
 .st-key-mobile_nav {display:none;}
 @media(max-width:800px) {.block-container {padding:1.4rem 1rem;} .topline{font-size:11px;} h1{font-size:25px!important;} .st-key-mobile_nav {display:block;}}
-</style>'''
+
+''' + (ROOT / 'src/theme.css').read_text(encoding='utf8') + '</style>'
 
 def expired(item):
     try: return datetime.fromisoformat(item['case']['deadline_at'].replace('Z','+00:00'))<=now()

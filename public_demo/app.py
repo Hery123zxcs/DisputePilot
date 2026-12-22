@@ -95,6 +95,7 @@ def comparison(data):
 
 def main():
     st.set_page_config(page_title="DisputePilot · 公开演示", layout="wide")
+    st.markdown('<style>' + (ROOT / 'src/theme.css').read_text(encoding='utf8') + '</style>', unsafe_allow_html=True)
     st.sidebar.title("DisputePilot")
     st.sidebar.caption("V1.2  /  公开演示")
     page = st.sidebar.radio("工作台", ["实时 Workflow", "历史 Agent 回放", "实验结果", "架构图"])

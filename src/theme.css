@@ -1,0 +1,23 @@
+:root {--navy:#17365D;--muted:#64748B;--surface:#F3F6FA;--line:#DCE3EC;}
+[data-testid=stSidebar] [role=radiogroup] label p,
+[data-testid=stSidebar] [data-testid=stWidgetLabel] p,
+[data-testid=stSidebar] [data-testid=stSidebarCollapseButton] button,
+[data-testid=stMetricLabel] p {color:var(--navy);}
+[data-testid=stSidebar] [role=radiogroup] label:has(input:checked) p {font-weight:600;}
+[data-testid=stSidebar] [role=radiogroup] label:not(:has(input:checked)):hover {background:#E8EEF7;}
+[data-testid=stCaptionContainer],
+[data-testid=stCaptionContainer] p {color:var(--muted);opacity:1;}
+[data-testid=stMetric] [data-testid=stMetricValue] {color:var(--navy);}
+[data-testid=stSidebar] [role=radiogroup] label:has(input:checked) {background:#DFE9F6;color:var(--navy);}
+[data-testid=stSidebar] [role=radiogroup] label {border-radius:7px;}
+[data-testid=stTable] td {background:white;}
+[data-testid=stExpander] summary {color:var(--navy);background:var(--surface);}
+[data-testid=stSelectbox] [data-baseweb=select] > div {color:var(--navy);background:white;border-color:var(--line);}
+[data-testid=stSelectbox] [data-baseweb=select]:focus-within > div {border-color:var(--navy);}
+[role=listbox] [role=option] {color:var(--navy);background:white;}
+[role=listbox] [role=option]:is(:hover,[aria-selected=true]) {background:#DFE9F6;}
+.stButton>button[kind=secondary],.stDownloadButton>button[kind=secondary] {color:var(--navy);background:#fff;}
+.stButton>button[kind=secondary]:not(:disabled):hover,.stDownloadButton>button[kind=secondary]:not(:disabled):hover {background:var(--surface);border-color:var(--navy);}
+:is(.stButton,.stDownloadButton) button p {color:inherit;}
+[data-testid=stTable] :is(th,td) {color:var(--navy);border-color:var(--line);}
+[data-testid=stTable] th {background:var(--surface);}
