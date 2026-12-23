@@ -11,7 +11,12 @@ from test_agent_v11 import DecisionFixture
 class WorkbenchTests(unittest.TestCase):
     def app(self): return AppTest.from_file(str(ROOT/'app.py'),default_timeout=20).run()
     def find(self,items,label): return next(x for x in items if x.label==label)
-    def page(self,app,name): self.find(app.radio,'主导航').set_value(name).run(); self.assertFalse(app.exception)
+    def page(self,app,name):
+        if name in ('Agent 工作台','评测分析','规则知识库') and name not in self.find(app.radio,'主导航').options:
+            self.page(app,'系统设置')
+            app.toggle[0].set_value(True).run()
+        self.find(app.radio,'主导航').set_value({'概览':'Dashboard','证据报告':'分析报告'}.get(name,name)).run()
+        self.assertFalse(app.exception)
     def demo(self,app): self.find(app.selectbox,'工作区').set_value('Demo 演示').run()
     def run_case(self,app,agent=False):
         self.demo(app); self.page(app,'Agent 工作台')
@@ -21,7 +26,8 @@ class WorkbenchTests(unittest.TestCase):
         self.page(app,'证据报告')
     def test_seven_pages_default_no_json(self):
         app=self.app()
-        for page in ['概览','案件管理','Agent 工作台','证据报告','规则知识库','评测分析','系统设置']:
+        self.assertEqual(self.find(app.radio,'主导航').options,['Dashboard','案件管理','证据中心','分析报告','申诉材料','系统设置'])
+        for page in self.find(app.radio,'主导航').options:
             self.page(app,page); self.assertEqual(len(app.json),0)
     def test_workflow_edit_review_export(self):
         with patch('src.ui.search',return_value=[RULE]),patch('src.ui.warmup',return_value=0),patch('src.exporter.verified_policy_rules',return_value=[RULE]):

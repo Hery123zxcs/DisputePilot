@@ -24,12 +24,22 @@ TOOLS = dict(get_order="订单", get_tracking="物流", get_customer_messages="�
 
 
 def live(item):
-    st.header("实时执行 · 固定 Workflow")
+    from src.dashboard import dashboard
+    st.header("Dashboard")
+    st.caption("用 DP1001 核对签收证据并生成待审草稿。公开版仅演示模拟案件，不会提交申诉。")
+    items=load()
+    history=st.session_state.setdefault("demo_states",{})
+    dashboard(items,[history.get(x["case"]["case_id"]) for x in items],st.session_state.get("demo_events",[]))
+    st.subheader("实时执行 · 固定 Workflow")
     st.caption("业务时钟固定在 2026-12-01 08:00 UTC。按平台与争议范围匹配本地 Shopify 快照，不联网更新或执行向量检索。")
     if st.button("运行固定 Workflow", type="primary"):
         start = time.perf_counter()
         result = preview(item, search, persist=False)
         st.session_state.last = (result, (time.perf_counter() - start) * 1000)
+        history[item["case"]["case_id"]]=result[0]
+        from src.clock import now
+        st.session_state.setdefault("demo_events",[]).append({"updated":now().isoformat()})
+        st.rerun()
     if "last" not in st.session_state:
         st.info("选择左侧案件，运行后查看核验结果、证据缺口与可审核草稿。")
         return

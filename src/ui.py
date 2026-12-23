@@ -15,7 +15,7 @@ from .llm_client import DeepSeekClient,setting
 from .rag import search
 from .rag_service import warmup
 
-PAGES=['概览','案件管理','Agent 工作台','证据报告','规则知识库','评测分析','系统设置']
+PAGES=['Dashboard','案件管理','证据中心','分析报告','申诉材料','系统设置']
 STATUS={'pending':'待执行','running':'执行中','needs_evidence':'待补充证据','ready_for_review':'待人工审核','manual_review':'需人工介入','reviewed':'审核通过','exported':'已生成导出包','failed':'执行失败','timed_out':'执行超时','out_of_scope':'超出支持范围'}
 TOOLS={'get_order':'核对订单','get_tracking':'查询物流','get_customer_messages':'读取客户沟通','get_store_policy':'核对购买政策','search_official_rules':'检索官方规则'}
 RECOMMEND={'contest':'建议准备抗辩材料','accept_dispute':'建议接受争议，需人工决定','needs_evidence':'先补充证据','human_intervention':'请人工介入'}
@@ -88,29 +88,47 @@ def table_cases(items):
     return rows
 
 def selected_case(items):
+    ids=[x['case']['case_id'] for x in items]
+    if 'selected_case' not in st.session_state and st.session_state.get('active_case') in ids:
+        st.session_state.selected_case=st.session_state.active_case
     selected=st.selectbox('选择案件',[x['case']['case_id'] for x in items],format_func=lambda x:f'{x}  ·  {NAMES.get(x,x)}',key='selected_case')
+    st.session_state.active_case=selected
     item=next(x for x in items if x['case']['case_id']==selected)
     if expired(item): st.warning('案件已过截止时间或截止时间未知。已限制启动申诉分析、审核和申诉包导出；仍可查看历史报告与诊断材料。')
     return item
 
+def open_case(cid):
+    st.session_state['active_case']=cid
+    navigate('案件管理')
+
+def start_demo():
+    st.session_state.workspace_choice='Demo 演示'
+    st.session_state.intro_closed=True
+    open_case('DP1001')
+
 def overview(items):
-    st.title('让每一份证据，都有据可循。'); st.caption('集中处理争议、核验证据，让人工决策更清晰。')
-    latest_states=[latest(i['case']['case_id']) for i in items]; amounts=defaultdict(int)
-    for i in items: amounts[i['case']['currency']]+=i['case']['amount_minor']
-    cols=st.columns(4); cols[0].metric('案件总数',len(items))
-    cols[1].metric('争议金额',f'{next(iter(amounts))} {next(iter(amounts.values()))/100:,.2f}' if len(amounts)==1 else '多币种 · 分别统计')
-    cols[2].metric('待人工审核',sum(bool(r and r[0]=='ready_for_review' and not expired(i)) for r,i in zip(latest_states,items)))
-    cols[3].metric('已过截止时间',sum(expired(i) for i in items))
-    if len(amounts)>1: st.caption(' / '.join(f'{c} {v/100:,.2f}' for c,v in amounts.items()))
-    st.markdown('<div class="hero"><div class="hero-title">从证据收集，到经过审核的申诉材料</div><p>选择案件 → 分析证据 → 核对草稿 → 人工审核 → 导出材料。所有业务数据均为模拟样本，不会自动提交申诉。</p></div>',unsafe_allow_html=True)
-    a,b=st.columns([3,1]); a.subheader('案件总览')
-    with b: jump('进入案件管理 →','案件管理')
-    st.dataframe(table_cases(items),hide_index=True,width='stretch')
-    a,b=st.columns(2)
-    with a,st.container(border=True):
-        st.subheader('证据优先，人工把关'); st.write('缺失证据、冲突陈述和不利事实会保留在报告中。未经审核的材料不能导出为申诉包。'); jump('查看证据报告','证据报告')
-    with b,st.container(border=True):
-        st.subheader('两种执行方式，一个安全边界'); st.write('固定 Workflow 提供可重复基准；Single Agent 自主选择只读工具。Multi-Agent 尚未开放。'); jump('打开 Agent 工作台','Agent 工作台')
+    from .dashboard import dashboard
+    st.title('Dashboard')
+    if not st.session_state.get('intro_closed'):
+        with st.container(border=True):
+            st.markdown('**从订单到可审核的申诉材料**　·　核对实物未收货争议的证据，识别风险，整理英文草稿。')
+            st.caption('选择案件 → 核验证据 → 开始分析 → 人工审核 → 导出材料。仅使用模拟数据，不会提交申诉。')
+            a,b=st.columns([3,1])
+            a.button('体验正常案件 · DP1001',on_click=start_demo,type='primary')
+            if b.button('收起引导'):
+                st.session_state.intro_closed=True
+                st.rerun()
+    rows=table_cases(items)
+    dashboard(items,[(latest(x['case']['case_id']) or (None,))[0] for x in items],tasks())
+    st.subheader('最近案件')
+    st.caption('案件编号　 /　 案件说明　 /　 争议金额　 /　 处理状态　 /　 时效')
+    with st.container(border=True):
+        for x,row in sorted(zip(items,rows),key=lambda pair:pair[0]['case']['opened_at'],reverse=True):
+            cols=st.columns([1,2,1.3,1.3,1.2,1])
+            cid=row['案件']
+            for col,v in zip(cols,[cid,row['说明'],row['争议金额'],row['处理状态'],row['时效']]):
+                col.write(v)
+            cols[-1].button('查看 →',key='open_'+cid,on_click=open_case,args=(cid,))
 
 def case_page(items):
     st.title('案件管理'); st.caption('统一查看争议金额、时效与处理进展。')
@@ -123,7 +141,30 @@ def case_page(items):
         st.write('**争议类型：** 商品未收到' if c['reason']=='product_not_received' else '**争议类型：** '+c['reason']); st.write('**商户：** '+c['merchant_id'])
         st.write('**收货地址：** '+', '.join(str(v) for v in o.get('shipping_address',{}).values())); st.write('**物流单号：** '+o.get('tracking_number','暂无'))
         st.write('**退款金额：** '+('未知' if o.get('refund_amount_minor') is None else f"{o['currency']} {o['refund_amount_minor']/100:,.2f}"))
-    jump('前往分析工作台','Agent 工作台'); debug(item)
+    st.subheader('订单及物流证据')
+    tracking=item.get('tracking') or {}
+    if tracking.get('events'): st.table([{'时间':e['at'],'状态':e['status']} for e in tracking['events']])
+    else: st.warning('没有物流事件，请核对承运商记录。')
+    st.subheader('客户沟通记录')
+    for msg in item.get('messages') or []:
+        st.caption(msg['at']+' · '+msg['sender_role']); st.text(msg['body'])
+    if not item.get('messages'): st.info('暂无沟通记录，不能推断买家未联系。')
+    st.subheader('AI 证据分析')
+    from .routing import execute,route
+    path,reason=route(item)
+    st.caption(reason)
+    if path=='agent' and not (st.session_state.get('allow_model') and setting('DEEPSEEK_API_KEY') and setting('DEEPSEEK_MODEL')): st.info('补充调查未启用。此次将转人工，可在系统设置中授权本地模型。')
+    if st.button('开始分析',type='primary',disabled=expired(item)):
+        with st.spinner('核对原始材料和规则…'):
+            try:
+                client=DeepSeekClient if st.session_state.get('allow_model') and setting('DEEPSEEK_API_KEY') and setting('DEEPSEEK_MODEL') else None
+                state,a,hits,payload=execute(item,search,client)
+                st.session_state['rules_'+a['run_id']]=hits
+            except (RuntimeError,ValueError) as exc:
+                error_message(exc)
+                return
+    report_page(items,item)
+    if st.session_state.get("debug_mode") and not latest(c["case_id"]): debug(item)
 
 def timeline(trace):
     if not trace: st.caption('暂无工具调用记录。固定 Workflow 不产生 LLM 工具调用轨迹。'); return
@@ -153,14 +194,9 @@ def workbench(items):
                 notice.info('正在执行：'+{'decision':'Agent · LLM 请求','llm_end':'Agent · 接收模型响应','tool_start':'Agent · 调用工具','tool_end':'Agent · 接收工具结果','validation':'Workflow · 证据校验','action':'进入下一步'}.get(e['kind'],e['kind']))
                 with panel.container(): render_timeline(events)
             try:
-                if mode=='固定 Workflow': warmup()
-                if mode=='Single Agent': state,a,hits,payload=run_agent(item,DeepSeekClient(),search,on_event=event)
-                else:
-                    began=stamp(); timer=time.monotonic(); recorder=Recorder(); recorder.add({'kind':'workflow_start'})
-                    state,a,hits=preview(item,search)
-                    recorder.add({'kind':'workflow_end','status':state,'next_action':'按报告处理；未自动提交'})
-                    payload={'execution':{'kind':'workflow','architecture':'workflow','started_at':began,'finished_at':stamp()},'timeline':recorder.events,'telemetry':{'llm_requests':[],'tools':[],'total_elapsed_ms':round((time.monotonic()-timer)*1000),'input_tokens':None,'output_tokens':None,'cost':None}}
-                    save_task(a['run_id'],a['case_id'],state,payload=payload)
+                from .routing import execute
+                state,a,hits,payload=execute(item,search,DeepSeekClient,'agent' if mode=='Single Agent' else 'workflow',event)
+                st.info(payload['routing']['reason'])
                 st.session_state['rules_'+a['run_id']]=hits
                 st.session_state['last_launched_task']=a['run_id']
                 st.session_state['execution_selected']=a['run_id']
@@ -176,8 +212,9 @@ def workbench(items):
         indexed={r['id']:r for r in records}
         selected=st.selectbox('任务记录',ids,key='execution_selected',format_func=lambda x:source_of(indexed[x])+' · '+status_label(indexed[x]['status'])+' · '+x[:12])
         task=get_task(selected)
+        st.caption(task['payload'].get('routing',{}).get('reason',''))
         with panel.container(): render_execution(task,selected==st.session_state.get('last_launched_task'))
-        jump('打开最近报告与审核 →','证据报告'); debug(task)
+        jump('打开最近报告与审核 →','分析报告'); debug(task)
     else:
         result=latest(item['case']['case_id'])
         if result:
@@ -185,13 +222,30 @@ def workbench(items):
             with panel.container(): render_execution({'task_id':a['run_id'],'mode':'unknown','status':state,'payload':{}},False)
         else: panel.info('此案件还没有执行记录。')
 
-def report_page(items):
-    st.title('证据报告'); st.caption('证据、风险与建议放在同一处。每一次导出，都经过人工审核。'); item=selected_case(items); result=latest(item['case']['case_id'])
-    if not result: st.info('尚未生成报告。请先在 Agent 工作台运行分析。'); jump('开始分析','Agent 工作台'); return
-    state,a=result; run=a['run_id']; task=get_task(run); payload=(task or {}).get('payload',{}); st.caption('任务编号：'+run)
+def report_page(items,item=None):
+    if item is None:
+        st.title(st.session_state.get('navigation','分析报告'))
+        item=selected_case(items)
+    result=latest(item['case']['case_id'])
+    if not result:
+        st.info('尚无分析结果。请在案件管理中选择案件并开始分析。')
+        if st.session_state.get('navigation')!='案件管理': jump('查看案件','案件管理')
+        return
+    state,a=result; run=a['run_id']; task=get_task(run); payload=(task or {}).get('payload',{}); st.caption(('模型辅助取证' if payload.get('execution',{}).get('kind')=='real_llm' else '未使用实时模型')+' · '+payload.get('routing',{}).get('reason',''))
+    if state=='failed' and payload.get('execution',{}).get('kind')=='real_llm' and payload.get('error')!='TIMEOUT':
+        st.error('调查未完成。请核对服务连接、规则库及证据后重试，不可导出。')
+    elif payload.get('error') and str(payload['error']).startswith(('MODEL_', 'INVALID_', 'FINAL_')):
+        st.error('模型响应失败或未通过校验。请检查服务配置并重试，必要时转人工。')
+    if state=='manual_review': st.warning('需人工复核。请核对地址、客户原文与签收凭证，解决冲突后再分析。')
+    if state=='needs_evidence': st.warning('证据不足。请补齐物流签收或官方规则后重新分析。')
+    if any(i['code']=='TIMEOUT' for i in a['issues']): st.error('物流查询失败。请向承运商确认后重试，勿提交。')
     state_box=st.empty()
     state_box.info('处理状态：'+status_label(state)+'  ·  '+RECOMMEND.get(payload.get('report',{}).get('recommended_action'),'请核对以下事实与问题后决定处理方式'))
-    tab1,tab2,tab3=st.tabs(['证据与风险','申诉草稿与审核','规则依据']); refs=st.session_state.get('rules_'+run,a['rule_references'])
+    if st.session_state.get('navigation')=='申诉材料':
+        tab2,tab1,tab3=st.tabs(['人工审核与材料导出','风险判断与依据','规则依据'])
+    else:
+        tab1,tab2,tab3=st.tabs(['风险判断与依据','人工审核与材料导出','规则依据'])
+    refs=st.session_state.get('rules_'+run,a['rule_references'])
     with tab1:
         st.subheader('证据清单')
         st.dataframe([{'材料':{'ORDER':'订单记录','TRACKING':'物流记录','MESSAGES':'客户沟通'}.get(e['evidence_id'].split('-')[-1],'购买政策'),'大小':f"{e['size_bytes']:,} 字节",'证据编号':e['evidence_id'],'来源':'模拟附件'} for e in item['evidence_manifest']],hide_index=True,width='stretch')
@@ -199,9 +253,10 @@ def report_page(items):
             fn=st.error if issue['severity']=='critical' else st.warning if issue['severity']=='major' else st.info; fn(issue['description']+' · '+issue['next_action'])
         if not a['issues']: st.success('本次分析未发现阻断问题。仍需人工核对。')
         with st.expander('查看客户沟通原文'):
-            for m in item['messages']: st.caption(m['at']+' · '+m['sender_role']); st.text(m['body'])
+            for m in item.get('messages') or []: st.caption(m['at']+' · '+m['sender_role']); st.text(m['body'])
         with st.expander('查看物流时间线'): st.dataframe([{'物流状态':e['status'],'时间':e['at']} for e in (item.get('tracking') or {}).get('events',[])],hide_index=True,width='stretch')
-        debug(a)
+        if st.session_state.get('navigation')=='案件管理': debug({'case':item,'analysis':a})
+        else: debug(a)
     with tab2:
         if not a['response_blocks']: st.info('尚不满足草稿生成条件。请先处理缺失证据或冲突问题。')
         else:
@@ -264,8 +319,10 @@ def evaluation():
     st.dataframe(rows,hide_index=True,width='stretch'); st.caption('Workflow 暂无同口径耗时记录。模型费用不含人工审核与本地计算成本。架构效果对照评测尚未实现。'); debug(records)
 
 def settings():
-    st.title('系统设置'); st.caption('查看模型连接与安全边界。凭据不在页面显示或存储。')
-    with st.container(border=True):
+    st.title('系统设置')
+    st.checkbox('允许本地补充调查使用已配置的付费模型',value=st.session_state.get('allow_model',False),key='model_consent')
+    st.session_state.allow_model=st.session_state.model_consent
+    if st.session_state.get('debug_mode'):
         st.subheader('模型配置'); st.write('**服务提供商：** DeepSeek'); st.write('**当前模型：** '+(setting('DEEPSEEK_MODEL') or '尚未配置')); st.write('**API 密钥：** '+('已配置（隐藏）' if setting('DEEPSEEK_API_KEY') else '尚未配置'))
         st.caption('读取进程或 Windows 用户环境变量 DEEPSEEK_API_KEY、DEEPSEEK_MODEL。此处为只读配置。')
     with st.container(border=True):
@@ -273,12 +330,23 @@ def settings():
     with st.container(border=True):
         st.subheader('开发调试'); st.toggle('开发调试模式',key='_debug_control',value=st.session_state.get('debug_mode',False),on_change=set_debug); st.caption('开启后，相关页面才会显示可展开的原始数据。')
 
+def evidence_page(items):
+    st.title('证据中心')
+    item=selected_case(items)
+    st.table([{'附件':e['evidence_id'],'字节':e['size_bytes']} for e in item['evidence_manifest']])
+    for m in item.get('messages') or []: st.text(m['body'])
+    knowledge()
+
+def experiment():
+    st.markdown((ROOT/'evaluation/V1.2_ARCHITECTURE_COMPARISON.md').read_text(encoding='utf8'))
+
 def main():
     st.set_page_config(page_title='DisputePilot · 争议处理工作台',page_icon='◈',layout='wide',initial_sidebar_state='expanded'); st.markdown(CSS,unsafe_allow_html=True)
+    pages=PAGES+(['Agent 工作台','规则知识库','评测分析','架构实验'] if st.session_state.get('debug_mode') else [])
     with st.sidebar:
         st.markdown('<div class="brand"><span>◈</span>DisputePilot</div>',unsafe_allow_html=True); st.caption('争议处理 · AI 工作台')
         env=st.selectbox('工作区',['业务工作区','Demo 演示'],key='workspace_choice'); st.markdown('<div class="eyebrow">WORKSPACE</div>',unsafe_allow_html=True)
-        page=st.radio('主导航',PAGES,key='navigation',label_visibility='collapsed'); st.divider(); st.caption('人工审核优先\n\n只读工具 · 不自动提交')
+        page=st.radio('主导航',pages,key='navigation',label_visibility='collapsed'); st.divider(); st.caption('人工审核优先\n\n只读工具 · 不自动提交')
     demo=env=='Demo 演示'
     if st.session_state.get('_workspace')!=env:
         for key in list(st.session_state):
@@ -288,8 +356,8 @@ def main():
         st.markdown(f'<div class="topline"><span>工作区 / {html.escape(page)}</span><span class="pill">'+('DEMO · 独立演示数据' if demo else '本地工作区 · 模拟业务数据')+'</span></div>',unsafe_allow_html=True)
         with st.container(key='mobile_nav'):
             st.session_state['mobile_navigation']=page
-            st.selectbox('页面',PAGES,key='mobile_navigation',on_change=mobile_navigate)
+            st.selectbox('页面',pages,key='mobile_navigation',on_change=mobile_navigate)
         if demo: st.caption('演示时间固定为 2026-12-01 16:00（北京时间） · 独立案件副本与数据库 · 不改变历史案件。Single Agent 仍会调用真实 API。')
-        items=load(); {'概览':lambda:overview(items),'案件管理':lambda:case_page(items),'Agent 工作台':lambda:workbench(items),'证据报告':lambda:report_page(items),'规则知识库':knowledge,'评测分析':evaluation,'系统设置':settings}[page]()
+        items=load(); {'Dashboard':lambda:overview(items),'证据中心':lambda:evidence_page(items),'申诉材料':lambda:report_page(items),'架构实验':experiment,'案件管理':lambda:case_page(items),'Agent 工作台':lambda:workbench(items),'分析报告':lambda:report_page(items),'规则知识库':knowledge,'评测分析':evaluation,'系统设置':settings}[page]()
         st.markdown('<div class="footer-note">DisputePilot · Evidence-led decisions. Human-reviewed outcomes.</div>',unsafe_allow_html=True)
 
